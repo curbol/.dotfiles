@@ -45,7 +45,6 @@ linkfiles=(
   ".claude/skills/coordinating-sessions"
   ".claude/skills/grooming-an-epic"
   ".claude/skills/longrun"
-  ".claude/skills/refinement-review"
   ".claude/skills/pr-walkthrough"
   ".claude/skills/work-monitor"
   ".config/ghostty/config"
