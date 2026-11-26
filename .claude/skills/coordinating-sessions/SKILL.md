@@ -80,11 +80,13 @@ In repos that keep approvals across new pushes, as Gladly's do, don't hold back 
 
 ## Stacked PRs
 
+Cut a stack by code, not by the session that wrote it: each function changes in one PR, in its final form. When a later PR changes code that an earlier PR in the stack adds, move that change down. Check this when you line up a stack and each time you merge changes up it.
+
 When a branch changes (renames, a fix, a merge of master for a CI fix), tell each session above it in the stack, in order. List the renames that break code built on it. Merge, never rebase. A CI failure that a branch inherits from an old base (master has the fix) is fixed at the bottom of the stack, then merged up.
 
 ## Telling a reviewer it's ready
 
-Before the user tells a reviewer that PRs are ready, check each PR: CI passes, no unresolved threads, and the description ends What with where to start reading. The message lists each PR with its number and a few words on what it is.
+Before the user tells a reviewer that PRs are ready, check each PR: CI passes, no unresolved threads, and the description ends What with where to start reading. The message lists each PR with its number and a few words on what it is. When a reviewer approves only part of a PR, tell the user which parts are theirs.
 
 ## Messages for the user to send
 
