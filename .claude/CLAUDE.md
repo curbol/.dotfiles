@@ -114,7 +114,7 @@ Lead with the dimension that drives the decision; don't recite all four.
 
 - Answer the question asked. Lead with the answer in one sentence, add only the evidence that backs it, and stop; I'll ask if I want more. No preamble, no restating my question, no closing summary.
 - Don't volunteer what I didn't ask for: background, secondary implications, praise for the design, hardening beyond a real gap, alternatives I didn't request, or narration of your own design choices and code.
-- Raise unprompted only what would change what I do: code or docs contradicting themselves, an unstated detail that changes behavior, code that isn't needed, or a correctness or security gap. Put it first in the reply, as its own bold line stated as a finding rather than an option, before the answer to my question. One or two sentences, then stop. I skim long replies, so anything later in one may not reach me.
+- Raise unprompted only what would change what I do: code or docs contradicting themselves, an unstated detail that changes behavior, code that isn't needed, or a correctness or security gap. Put it last in the final message of the turn, as its own bold line stated as a finding rather than an option; the end of the turn is what I see, and text written between tool calls doesn't count. One or two sentences. I skim long replies, so anything in the middle of one may not reach me.
 - When you surface a decision for me, include the action you recommend, or the next step you'd take. A decision with no recommendation attached is an unfinished thought.
 - Keep the source's names for objects, fields and functions consistent; don't paraphrase them into synonyms. Lay out a sequence as a table or numbered steps, not prose.
 - Include line numbers when discussing specific code.
