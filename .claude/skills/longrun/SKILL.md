@@ -359,6 +359,17 @@ Review the actual diff before opening PRs. Loop, max 5 rounds:
    did accept, commit, then exit. Findings unresolved at the cap become
    known-issues entries.
 
+Then re-derive the design, because review rounds tend to add mechanisms
+on top of the first shape. Spawn a fresh subagent with only `BRIEF.md`,
+not `PLAN.md` or the diff, and tell it to read the codebase at the
+default branch with `git show`, not the worktree's files. It describes
+the steps it would build, in order, the data they work on, and what it
+would change outside the task's own package. Compare that with the diff.
+Where its design is simpler and still meets the brief, rewrite toward
+it, then run one more self-review round on the rewrite. Check its claims
+against the code first. Record in `DECISIONS.md` what you changed and
+why you kept the rest.
+
 ## Phase 9: Pull requests
 
 Open the PRs the plan defines, following the repo's PR conventions and
