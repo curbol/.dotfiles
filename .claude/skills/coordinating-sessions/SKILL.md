@@ -92,7 +92,7 @@ Before the user tells a reviewer that PRs are ready, check each PR's design with
 
 Check each finding against the code before acting on it.
 
-Then check each PR: CI passes, no unresolved threads, and the description ends What with where to start reading. The message lists each PR with its number and a few words on what it is. When a reviewer owns only part of a PR, such as one team's package, it also says which files or functions are theirs.
+Then check each PR: CI passes, no unresolved threads, and the description ends What with where to start reading. The message lists each PR with its number and a few words on what it is.
 
 ## Messages for the user to send
 

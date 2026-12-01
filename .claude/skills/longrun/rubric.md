@@ -96,6 +96,12 @@ reader who still holds the context such a line leaks, so it never looks
 wrong from the inside. The finding names the line and asks for it to be
 deleted or trimmed; the code it sits on is not at issue.
 
+Names the diff adds get a similar test, as nits: a name should say what
+the thing is or does where it lives. Flag one that carries words that
+only make sense in the change that added it, or one too short to say
+what the thing is. A name that fits its place is fine even if another
+would also work.
+
 ## Adjudicator rules
 
 - Judge significance on plan impact, never on citation hygiene.

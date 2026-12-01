@@ -80,6 +80,7 @@ Lead with the dimension that drives the decision; don't recite all four.
 - **Write for a fresh reader.** Someone who knows the codebase but has none of this task's context (no PR, spec, review or conversation) should be able to read the change top to bottom and understand what it does and why each part is there. Where they would have to stop and ask a question, change the code so it answers it: a simpler structure, fewer cases, a clearer name. Add a comment only when the code can't say it.
 - **Match the codebase's established style.** Name things, structure logic, handle errors, write comments and write tests the way the surrounding code already does, rather than in a style of your own. The more established and consistent the codebase, the more strictly this applies.
 - **Comment only what's surprising, complex or non-obvious**, and describe the code as it is now. No history (what it used to do, what changed, which task added it), and nothing a reader needs outside context to understand.
+- **Lean toward names that say what the thing is or does where it lives.** Avoid words that only make sense in the change that added the code, such as "recent" or "sent", unless the code at that spot depends on them: a cache entry that expires after 45 seconds can be "recent", while the failure it holds is just a failure. A name too short to say what the thing is misses the same way. It depends on the context.
 
 ## Task Execution
 
