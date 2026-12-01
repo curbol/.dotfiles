@@ -86,13 +86,13 @@ When a branch changes (renames, a fix, a merge of master for a CI fix), tell eac
 
 ## Telling a reviewer it's ready
 
-Before the user tells a reviewer that PRs are ready, check each PR: CI passes, no unresolved threads, and the description ends What with where to start reading.
-
-Before that, check each PR's design with two fresh agents that have none of the work's context:
+Before the user tells a reviewer that PRs are ready, check each PR's design with two fresh agents that have none of the work's context:
 1. One designs the change from its requirements alone, reading the codebase at the PR's base but not the PR: the steps in order, the data they work on, and what it would change outside its own package. Compare that with the PR. Where the fresh design is simpler and still meets the requirements, send it to the owning session to rewrite toward, not to patch.
-2. Another reads the diff against CLAUDE.md's Code Structure and Readable Code rules and reports what a reader who knows the codebase would find unobvious, with the simpler version.
+2. Another reads the diff against CLAUDE.md's Code Structure and Readable Code rules and reports what a reader who knows the codebase would find unobvious, with the simpler version. That includes names: each should say what the thing is in the code where it lives, not carry context from the change that added it.
 
-Check each finding against the code before acting on it: these agents sometimes propose removing something that's needed, and they don't predict a reviewer's naming preferences. The message lists each PR with its number and a few words on what it is. When a reviewer approves only part of a PR, tell the user which parts are theirs.
+Check each finding against the code before acting on it.
+
+Then check each PR: CI passes, no unresolved threads, and the description ends What with where to start reading. The message lists each PR with its number and a few words on what it is. When a reviewer owns only part of a PR, such as one team's package, it also says which files or functions are theirs.
 
 ## Messages for the user to send
 
