@@ -63,6 +63,8 @@ When a session depends on a branch, PR or story in an area another coordinator o
 
 A worker brings to the coordinator any finding that changes behavior, a design or the spec, including any place where its design departs from how the codebase already does the same job. Decide it on the evidence, or bring it to the user with a recommendation when it reverses something the user decided. Record the decision in the spec in the same turn.
 
+When a decision for the user depends on code, such as a reviewer's comment or a design option, show the code at the PR's head with the showing-code skill before explaining it.
+
 Answer each conceptual model a session sends before it builds: check the concepts against the spec, and each rule's package against the repository's layering and existing code. Send the user the ones that change shared platform code, with your recommendation.
 
 ## Review comments
