@@ -70,6 +70,7 @@ Lead with the dimension that drives the decision; don't recite all four.
 
 - **Put code in the correct layer, even when it's more work.** If you know the right place for logic (runtime vs conversion, application vs handler, core vs presentation), put it there. Never choose a worse approach because it's fewer lines, faster to write, or "simpler for now"; correctness is the baseline, not a stretch goal. You can write code in seconds; I spend hours debugging the tech debt you leave behind. If you catch yourself thinking "it should be in X but it's easier in Y," stop and put it in X.
 - **If unsure about the right layer, ask.** Do not guess and do not default to the convenient option.
+
 Lean toward these, weighing each against how the codebase already does things:
 
 - **Callers pass facts, and the receiver decides what they mean.** Code that hands data to a logger, notifier or other component passes what happened, not a flag it computed for the receiver's sake.
