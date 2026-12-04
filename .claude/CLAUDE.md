@@ -100,11 +100,11 @@ Lead with the dimension that drives the decision; don't recite all four.
 
 ### Writing
 
-- Speak plainly. Write full, ordinary sentences the way a colleague would say them out loud, in code comments, docs, PR text and replies alike. Plain beats short: add the words a sentence needs to read normally.
+- Speak plainly. Write full, ordinary sentences the way a colleague would say them out loud, in code comments, docs, PR text and replies alike. Plain beats short: add the words a sentence needs to read normally, but not extra facts. More text isn't more clarity.
   - Don't turn verbs into nouns. Write "if another request updates the record after we read it", not "a write between our read and this one". The same goes for "a hold", "a read", "a refusal", "a miss".
   - Use words in their ordinary sense, not as jargon or slang. "Land" means arrive; for code, say "is saved", "is merged" or "succeeds". An error "includes" or "lists" something; it doesn't "name" it. Data is "stored", not "held". The same goes for "carries", "surfaces", "bites", "lives in" and the like.
   - If a sentence sounds clipped or clever when read aloud, rewrite it in plain words.
-- Write anything meant for someone else (a message, PR text, a code comment, a skill or doc) from what that reader knows. Before handing it over, check each sentence against what they asked or need in order to act, and cut what only makes sense because of our own discussion, such as options we rejected or the order we decided things in.
+- Write anything meant for someone else (a message, PR text, a code comment, a skill or doc) from what that reader knows. Before handing it over, check each sentence against what they asked or need in order to act, and cut what only makes sense because of our own discussion, such as options we rejected or the order we decided things in. Keep a detail only if the reader needs it to understand the point or to act: a PR number goes where someone has to do something with that PR, not as proof a statement is true. Leave out asides, and what's already done unless it changes what happens next.
 - Use the terms that already exist: the code's names, the product's and the team's words, and the ones I use. That goes for replies to me, briefs to other agents, code, comments and docs. Don't coin a word for something that already has one; a term made up in a message tends to spread into code and docs. When nothing fits, a plain description beats a new name.
 - Never use em-dashes. Use commas, semicolons, colons, parentheses, or separate sentences instead.
 - Don't prefix bullets with a redundant label (bold or otherwise) that restates what follows. Write the content directly.
