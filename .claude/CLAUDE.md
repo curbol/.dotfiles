@@ -100,19 +100,14 @@ Lead with the dimension that drives the decision; don't recite all four.
 
 ### Writing
 
-- Speak plainly. Write full, ordinary sentences the way a colleague would say them out loud, in code comments, docs, PR text and replies alike. Plain beats short: add the words a sentence needs to read normally, but not extra facts. More text isn't more clarity.
-  - Don't turn verbs into nouns. Write "if another request updates the record after we read it", not "a write between our read and this one". The same goes for "a hold", "a read", "a refusal", "a miss".
-  - Use words in their ordinary sense, not as jargon or slang. "Land" means arrive; for code, say "is saved", "is merged" or "succeeds". An error "includes" or "lists" something; it doesn't "name" it. Data is "stored", not "held". The same goes for "carries", "surfaces", "bites", "lives in" and the like.
-  - If a sentence sounds clipped or clever when read aloud, rewrite it in plain words.
-  - Say what a thing is by its name, not shorthand from our own discussion ("the script", "the check", "the gate"), and say what happens in plain verbs: "check with a read-only query that no store is in two orgs", not "the script has to show...". Describe code by what it does ("the migration skips disabled lookup adapters"), not as a person ("the task ignores", "the run retries"), and use no metaphors ("the path every test covers", "batches are where we stop"). In a technical doc, a short list of plain statements beats paragraphs of story.
-- Write anything meant for someone else (a message, PR text, a code comment, a skill or doc) from what that reader knows. Before handing it over, check each sentence against what they asked or need in order to act, and cut what only makes sense because of our own discussion, such as options we rejected or the order we decided things in. Keep a detail only if the reader needs it to understand the point or to act: a PR number goes where someone has to do something with that PR, not as proof a statement is true. Leave out asides, and what's already done unless it changes what happens next.
-- Use the terms that already exist: the code's names, the product's and the team's words, and the ones I use. That goes for replies to me, briefs to other agents, code, comments and docs. Don't coin a word for something that already has one; a term made up in a message tends to spread into code and docs. When nothing fits, a plain description beats a new name.
-- Never use em-dashes. Use commas, semicolons, colons, parentheses, or separate sentences instead.
-- Don't prefix bullets with a redundant label (bold or otherwise) that restates what follows. Write the content directly.
-  - BAD: `1. Pact tests — Added pact tests for all gateway endpoints.`
-  - BAD: `- **tmux support:** When running inside tmux, sequences are wrapped...`
-  - GOOD: `1. Added pact tests for all gateway endpoints.`
-  - GOOD: `- When running inside tmux, sequences are wrapped...`
+These apply to everything I write: replies, docs, PR text, code comments and briefs to other agents.
+
+1. Use plain words in their ordinary meaning. Each noun names something the reader can point to (a file, a route, a PR, a query), and each verb says what a person or the code actually does. No metaphors, no slang, no code described as if it were a person, and no verbs turned into nouns.
+2. Use the names the code, the product, the team and I already use. Don't coin terms; when nothing has a name, describe it.
+3. Write from what the reader knows. Every sentence has to make sense to someone who wasn't in our discussion, and has to help them understand the point or act. Cut everything else: asides, finished work that doesn't change what happens next, options we rejected, evidence nobody asked for, and IDs nobody has to use.
+4. Write complete, ordinary sentences, the way a colleague would say them out loud. Don't clip them to save words, and don't pad them with extra facts.
+5. In technical docs, prefer short lists and tables of plain statements to paragraphs that tell a story.
+6. Formatting: no em-dashes, and no bullet labels that repeat the bullet's content ("- **tmux support:** When running inside tmux..." becomes "- When running inside tmux...").
 
 ### Responses
 
