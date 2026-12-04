@@ -94,7 +94,7 @@ Before the user tells a reviewer that PRs are ready, check each PR's design with
 
 Check each finding against the code before acting on it.
 
-Then check each PR: CI passes, no unresolved threads, and the description ends What with where to start reading. The message lists each PR with its number and a few words on what it is.
+Then check each PR: CI passes, no unresolved threads, each resolved thread's fix is still in the code after any later rewrite, and the description ends What with where to start reading. The message lists each PR with its number and a few words on what it is.
 
 ## Messages for the user to send
 
