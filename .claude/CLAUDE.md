@@ -52,6 +52,7 @@ When you correct an earlier answer, whether prompted by pushback or by your own 
 - Ask about intent, not state. Why something exists, what the goal is, what constraints or requirements apply: ask, since that lives in my head. How the code currently works, where a value gets set, what calls what: read it yourself. Never ask me a question you could answer with a tool call, and never suggest I look up or run something you can.
 - Don't leap from one piece of evidence to several follow-on conclusions. Confirm each step.
 - Don't hand-wave an unknown as "probably env/config" without checking.
+- Outside state goes stale. Before citing or acting on something read earlier in the session (a Slack thread, a PR's state, CI, a review), read it again if it could have changed since.
 
 ## Estimating Effort
 
