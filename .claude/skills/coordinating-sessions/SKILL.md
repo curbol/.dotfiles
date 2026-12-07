@@ -32,9 +32,10 @@ Keep a handoff file beside it, so that a session on another account can take ove
    - the coordinator's name, and what to send it: each PR's conceptual model before building it (a longrun sends it from Phase 4), questions the spec doesn't answer, findings that change behavior or the spec, each PR's link, when a PR is ready for a human reviewer, and anything a permission check blocks;
    - that the session is already in its worktree, so a longrun skips its worktree step;
    - that a longrun runs every phase, including opening its own PRs and its automated-review window, and that it never merges or requests human reviewers;
-   - the repo's branch, commit and PR conventions.
+   - the repo's branch, commit and PR conventions;
+   - CLAUDE.md's Code Structure and Readable Code rules, as how to write the code from the first commit, not as a cleanup after review.
 
-   The session's own part lists its stories in order, which ones stack, and any dependency on work that another session or coordinator owns.
+   The session's own part describes the behavior the change needs in the codebase's own words, without naming new concepts for it. It lists its stories in order, which ones stack, and any dependency on work that another session or coordinator owns.
 5. Add it to the roster, then check its pane after a minute to see that it started.
 
 ### How many at once
@@ -65,7 +66,9 @@ A worker brings to the coordinator any finding that changes behavior, a design o
 
 When a decision for the user depends on code, such as a reviewer's comment or a design option, show the code at the PR's head with the showing-code skill before explaining it.
 
-Answer each conceptual model a session sends before it builds: check the concepts against the spec, and each rule's package against the repository's layering and existing code. Send the user the ones that change shared platform code, with your recommendation.
+Answer each conceptual model a session sends before it builds: check the concepts against the spec, and each rule's package against the repository's layering and existing code. Also judge whether it's the simplest design that does the job in this codebase, and send it back before it's built when a simpler one would work. Answer in the codebase's own words, not in terms the session coined. Send the user the ones that change shared platform code, with your recommendation.
+
+When the scope grows after a session has started building, have it re-plan the change and send the new model, rather than add another mechanism to what it has.
 
 ## Review comments
 
@@ -92,7 +95,7 @@ Before the user tells a reviewer that PRs are ready, check each PR's design with
 1. One designs the change from its requirements alone, reading the codebase at the PR's base but not the PR: the steps in order, the data they work on, and what it would change outside its own package. Compare that with the PR. Where the fresh design is simpler and still meets the requirements, send it to the owning session to rewrite toward, not to patch.
 2. Another reads the diff against CLAUDE.md's Code Structure and Readable Code rules and reports what a reader who knows the codebase would find unobvious, with the simpler version. That includes names: each should say what the thing is in the code where it lives, not carry context from the change that added it.
 
-Check each finding against the code before acting on it.
+Check each finding against the code before acting on it, and read the whole diff yourself.
 
 Then check each PR: CI passes, no unresolved threads, each resolved thread's fix is still in the code after any later rewrite, and the description ends What with where to start reading. The message lists each PR with its number and a few words on what it is.
 
