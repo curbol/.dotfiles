@@ -83,6 +83,8 @@ if [[ $is_linux -eq 1 ]]; then
     ".config/pacman/makepkg.conf"
     ".config/environment.d/path.conf"
     ".config/wireplumber/wireplumber.conf.d/50-disable-bt-source.conf"
+    ".config/wireplumber/wireplumber.conf.d/51-bluetooth-sink-takes-default.conf"
+    ".local/share/wireplumber/scripts/bluetooth-sink-takes-default.lua"
     ".local/bin/gamescope-auto"
     ".local/bin/omarchy-drift"
   )
