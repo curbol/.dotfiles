@@ -12,7 +12,14 @@ depends on.
 
 Explicitly not significant: asking the plan to state what the codebase
 already implies, specificity the implementer can decide, style, and
-genericity that is costly and not currently needed. Refinements to how
+genericity that is costly and not currently needed.
+
+A finding that adds a mechanism for an edge case, or an optimization, is
+significant only when it solves a real problem: name the sequence of
+events that produces the case, and what goes wrong without the mechanism.
+A rare case off the hot path whose worst outcome is small (an extra call,
+one extra step for a user) is a nit. A finding that a mechanism isn't
+worth its complexity is judged by the same test. Refinements to how
 the QA procedure executes are nits when their absence would surface as a
 loud failure during QA (the QA loop hits the failure and fixes the
 procedure then); a procedure gap is significant only when it would let a
@@ -89,6 +96,12 @@ reader who still holds the context such a line leaks, so it never looks
 wrong from the inside. The finding names the line and asks for it to be
 deleted or trimmed; the code it sits on is not at issue.
 
+Names the diff adds get a similar test, as nits: a name should say what
+the thing is or does where it lives. Flag one that carries words that
+only make sense in the change that added it, or one too short to say
+what the thing is. A name that fits its place is fine even if another
+would also work.
+
 ## Adjudicator rules
 
 - Judge significance on plan impact, never on citation hygiene.
@@ -106,7 +119,9 @@ deleted or trimmed; the code it sits on is not at issue.
   what you read.
 - Dispute history is not evidence on the merits. But a finding whose
   substance is already recorded under contested calls with no new argument
-  is triaged "re-raise", not accepted.
+  is triaged "re-raise", not accepted. Weighing a mechanism's complexity
+  against how often its case happens is a new argument against a finding
+  that was accepted only as correct.
 - In plan reviews, tag every accepted finding `build` (changes what gets
   built: an interface or shape, a deliverable, or what a passing
   verification proves) or `procedure` (refines how verification executes);

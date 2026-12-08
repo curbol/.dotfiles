@@ -81,9 +81,12 @@ manage", "Role scoping").
 2. From the repo's default branch (pull first), create a worktree on a new
    branch. Prefix the branch with your usual convention (your username or
    initials, matching your other branches; check `git config` if unsure):
-   `git worktree add ../<repo>-longrun-<slug> -b <prefix>/longrun-<slug>`
+   `git worktree add ~/code/worktrees/<repo>-longrun-<slug> -b <prefix>/longrun-<slug>`
    (when a Shortcut story exists, use `<prefix>/sc-XXXXXX/longrun-<slug>`).
-   Work exclusively in the worktree.
+   Work exclusively in the worktree. The run's Stop hook reads `.longrun/`
+   from the directory the session started in, so when setup creates the
+   worktree, the human restarts the session from it (a coordinating session
+   already starts the run there).
 3. Create `.longrun/`, then exclude it so it can never be committed. Ask git
    where the exclude file is rather than composing the path: a linked
    worktree's own git dir holds no `info/`, and git reads the shared one from
@@ -139,18 +142,18 @@ not by assuming:
   web), make one cheap read call now.
 - QA dependencies: if verification will need tilt, a dev server, or a
   database, confirm it is up now.
-- Host wakefulness: start whatever keeps this machine awake for the run
-  (`caffeinate -dims` on macOS). A sleeping host kills every in-flight
-  subagent mid-stream.
-- Loop closure: run `claude plugin details longrun` and confirm the output
-  lists `Hooks (1)  Stop`. Without it nothing holds the run open and the
+- Host wakefulness: start whatever keeps this machine awake for the run,
+  bound to this session so it cannot outlive it. On macOS that is
+  `caffeinate -ims -w $PPID &` from the Bash tool, where `$PPID` is the
+  session's own process. A sleeping host kills every in-flight subagent
+  mid-stream; the displays may still sleep and lock.
+- Loop closure: confirm that `hooks.Stop` in `~/.claude/settings.json` (or
+  the work config's, `$CLAUDE_CONFIG_DIR/settings.json`) runs
+  `keep-going.mjs`. Without it nothing holds the run open and the
   autonomous phases decay into a supervised one, one turn at a time.
 
-  **`Hooks (0)` means the run is not leash-ready. Say so and stop**, rather
-  than starting and discovering it at Phase 5. The hook cannot be armed
-  mid-run: plugins are copied into a cache at install time, so editing the
-  source changes nothing until the human reinstalls, and by then the run is
-  hours in. This is the one preflight item that cannot be fixed later.
+  **No Stop hook running `keep-going.mjs` means the run is not leash-ready.
+  Say so and stop**, rather than starting and discovering it at Phase 5.
 
   Also confirm `.longrun/TASKS.md` exists, since the hook is inert without
   it. See "Staying on the leash".
@@ -220,7 +223,7 @@ material clearly and attribute it to its source.
 
 ## Phase 4: Plan, then review loop
 
-Draft `PLAN.md`: deliverables, design, and a verification mechanism per
+Draft `PLAN.md`: deliverables (split into PRs as CLAUDE.md describes), design, and a verification mechanism per
 deliverable (unit tests, tsc/lint, tilt + curl, Playwright where
 feasible); prefer machine-verifiable designs. Each verification states in
 one line what a passing run rules out; that line is what the review loop
@@ -228,6 +231,25 @@ holds you to and what the completeness auditor checks the shipped test
 against. Staged production changes (never applied autonomously; see
 `principles.md`) declare the class "staged: human applies, post-apply
 check documented".
+
+`PLAN.md`'s design opens with a conceptual model: a few lines a reviewer
+can hold in mind while reading the code. It lists the concepts the change
+works with, existing types first; what each one owns, meaning its data and
+the rules that decide things about it; which package each new rule goes
+in under the repository's layering; and which existing code should see no
+difference. The rest of the design follows CLAUDE.md's Code Structure
+section.
+
+When the brief names a coordinating session, send it the conceptual model
+as soon as the draft has one, and keep working through the review loop
+while you wait. Apply its answer to `PLAN.md` before Phase 5 builds the
+code the model shapes.
+
+For each new mechanism the design adds (a logger, a cache, a hook, a
+wrapper, a new context value), `PLAN.md` names the existing code that does
+the same job and says the design follows it. If the design departs from
+it, that departure is a decision for the human or the coordinating
+session, not a ledger note: raise it before building.
 
 Then loop, round r = 1, 2, ...:
 
@@ -337,8 +359,16 @@ Review the actual diff before opening PRs. Loop, max 5 rounds:
    did accept, commit, then exit. Findings unresolved at the cap become
    known-issues entries.
 
-After the loop, run the `readability-review` skill on the branch, apply
-what it finds as that skill describes, and commit.
+Then re-derive the design, because review rounds tend to add mechanisms
+on top of the first shape. Spawn a fresh subagent with only `BRIEF.md`,
+not `PLAN.md` or the diff, and tell it to read the codebase at the
+default branch with `git show`, not the worktree's files. It describes
+the steps it would build, in order, the data they work on, and what it
+would change outside the task's own package. Compare that with the diff.
+Where its design is simpler and still meets the brief, rewrite toward
+it, then run one more self-review round on the rewrite. Check its claims
+against the code first. Record in `DECISIONS.md` what you changed and
+why you kept the rest.
 
 ## Phase 9: Pull requests
 
@@ -352,10 +382,8 @@ merged: merging is the human's call. Record PR links under
 
 ### Every PR says where to start reading
 
-End the PR's What section with a "Where to start reading:" bullet: one to
-four sub-bullets in the order a reviewer should read them, each naming a
-file and the function, route or handler to read first, with one plain line
-on what it does. A small PR needs one line.
+Follow CLAUDE.md's rules for PR descriptions, including where to start
+reading.
 
 ## Phase 10: Automated-review window
 
@@ -366,8 +394,7 @@ polling loop. Then, for up to 5 cycles:
 
 1. Fetch new PR feedback: review comments and failing checks.
 2. Triage with the same investigate-before-acting discipline as the
-   review loops: fix what is right, run the `readability-review` skill
-   on the new commits when they change code, and push. Findings you believe are
+   review loops: fix what is right, and push. Findings you believe are
    wrong take the dispute path in `principles.md`, which includes replying
    on the thread. Style preferences are nits unless repo convention
    requires them. Failing checks follow the QA discipline in
@@ -393,6 +420,9 @@ disputed and why.
 
 Let the run's shape decide the summary's, and favor whatever scans
 fastest. `REPORT.md` is the reference; this is what gets read first.
+
+Last, release the host: stop the wakefulness process from Phase 2 (on
+macOS, `pkill -f "caffeinate -ims -w $PPID"`) and confirm it is gone.
 
 ## Drift and recovery
 
