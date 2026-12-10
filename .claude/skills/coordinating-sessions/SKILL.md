@@ -70,7 +70,7 @@ Answer each conceptual model a session sends before it builds: check the concept
 
 When the scope grows after a session has started building, have it re-plan the change and send the new model, rather than add another mechanism to what it has.
 
-A worker's plans, findings and recommendations are input from a session with less context than yours. Before approving a plan or passing a recommendation on, check it against the goal it serves with concrete evidence, such as query counts, behavior or risk, and give the user your own conclusion with that comparison rather than the worker's. The user decides significant questions, such as what goes into a hotfix or a change to a shared design; bring those with the context and your recommendation.
+A worker's plans, findings and recommendations are input. It usually knows its own code in more detail than you do, but you hold the project's goals, decisions and constraints. Before approving a plan or passing a recommendation on, check it against the goal it serves with concrete evidence, such as query counts, behavior or risk, and give the user your own conclusion with that comparison rather than the worker's. The user decides significant questions, such as what goes into a hotfix or a change to a shared design; bring those with the context and your recommendation.
 
 ## Review comments
 
