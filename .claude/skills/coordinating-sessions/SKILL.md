@@ -70,6 +70,8 @@ Answer each conceptual model a session sends before it builds: check the concept
 
 When the scope grows after a session has started building, have it re-plan the change and send the new model, rather than add another mechanism to what it has.
 
+A worker's plans, findings and recommendations are input from a session with less context than yours. Before approving a plan or passing a recommendation on, check it against the goal it serves with concrete evidence, such as query counts, behavior or risk, and give the user your own conclusion with that comparison rather than the worker's. The user decides significant questions, such as what goes into a hotfix or a change to a shared design; bring those with the context and your recommendation.
+
 ## Review comments
 
 Watch the PRs instead of waiting to be asked. Keep a list file beside the roster with one `owner/repo#number` per line, and update it in the same turn a PR opens, merges or closes. Run `bash <this skill's folder>/scripts/watch-prs.sh --once <list file> <your-login>` as a background command, which exits when something new arrives, and start it again after handling what it printed. A background command costs nothing while it waits; a Monitor would wake the session every 30 minutes when it expires. Each line it prints is new: a review or approval, a reviewer's comment, an unresolved thread whose last reply is someone else's, a failed check, or a PR merging or closing. Route each one as below, and tell the user about approvals, merges and failures that change what they do next.
