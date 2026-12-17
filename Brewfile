@@ -17,6 +17,7 @@ cask "nikitabobko/tap/aerospace"
 brew "FelixKratz/formulae/borders"
 
 # Apps
+cask "google-chrome"
 cask "tailscale-app"
 cask "mac-mouse-fix"
 cask "slack"

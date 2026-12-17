@@ -83,7 +83,7 @@ cmd-shift-tab = 'workspace --wrap-around prev'
 f13 = 'exec-and-forget open -b com.apple.screenshot.launcher'
 
 # App shortcuts (matches Hyprland SUPER+SHIFT+letter pattern)
-cmd-shift-b = 'exec-and-forget open -a "Zen"'
+cmd-shift-b = 'exec-and-forget open -a "/Applications/Google Chrome.app"'
 cmd-shift-s = 'exec-and-forget open -a /Applications/Slack.app'
 cmd-shift-n = 'exec-and-forget open -a /Applications/Notion.app'
 cmd-shift-t = 'exec-and-forget open -a /Applications/Ghostty.app'
