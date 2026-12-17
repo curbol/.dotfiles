@@ -68,7 +68,7 @@ EOL
 ```
 
 ```sh
-chmod 600 ~/.gnupg/*
+chmod 600 ~/.gnupg/gpg-agent.conf ~/.gnupg/gpg.conf
 ```
 
 Reload the gpg-agent:
