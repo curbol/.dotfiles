@@ -81,8 +81,9 @@ manage", "Role scoping").
 2. From the repo's default branch (pull first), create a worktree on a new
    branch. Prefix the branch with your usual convention (your username or
    initials, matching your other branches; check `git config` if unsure):
-   `git worktree add ~/code/worktrees/<repo>-longrun-<slug> -b <prefix>/longrun-<slug>`
+   `orca worktree create --repo path:<repo> --name longrun-<slug> --branch <prefix>/longrun-<slug> --no-parent --json`
    (when a Shortcut story exists, use `<prefix>/sc-XXXXXX/longrun-<slug>`).
+   Its path is in the result's `id` (`<repoId>::<path>`).
    Work exclusively in the worktree. The run's Stop hook reads `.longrun/`
    from the directory the session started in, so when setup creates the
    worktree, the human restarts the session from it (a coordinating session

@@ -1,9 +1,8 @@
 #!/bin/bash
-# Deletes stale scratch dirs and worktrees under ~/code.
+# Deletes stale scratch dirs under ~/code/scratch. Orca's workspace cleanup
+# rules remove stale worktrees.
 #
 # A scratch dir is stale when no file in it changed in SCRATCH_DAYS.
-# A worktree is stale when no file in it changed in WORKTREE_DAYS, it has no
-# uncommitted changes, and every commit on its HEAD is on a remote.
 # Anything a process is running inside is left alone.
 #
 # Usage: code-sweep [--dry-run]
@@ -11,9 +10,7 @@
 set -u
 
 SCRATCH_DAYS=30
-WORKTREE_DAYS=60
 scratch_root="$HOME/code/scratch"
-worktree_root="$HOME/code/worktrees"
 
 dry_run=0
 [[ "${1:-}" == "--dry-run" ]] && dry_run=1
@@ -46,28 +43,6 @@ sweep_scratch() {
   done
 }
 
-sweep_worktrees() {
-  local dir unpushed
-  for dir in "$worktree_root"/*/; do
-    dir=${dir%/}
-    [[ -f "$dir/.git" ]] || continue
-    changed_within "$dir" "$WORKTREE_DAYS" && continue
-    in_use "$dir" && { log "skip worktree (in use): $dir"; continue; }
-    if [[ -n "$(git -C "$dir" status --porcelain 2>/dev/null)" ]]; then
-      log "skip worktree (uncommitted changes): $dir"
-      continue
-    fi
-    unpushed=$(git -C "$dir" rev-list --count HEAD --not --remotes 2>/dev/null)
-    if [[ "$unpushed" != 0 ]]; then
-      log "skip worktree (${unpushed:-unknown} unpushed commits): $dir"
-      continue
-    fi
-    log "delete worktree: $dir"
-    [[ $dry_run -eq 1 ]] && continue
-    git -C "$dir" worktree remove "$dir" || log "failed to remove worktree: $dir"
-  done
-}
 
 busy_dirs=$(dirs_in_use)
 sweep_scratch
-sweep_worktrees
