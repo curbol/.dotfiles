@@ -11,32 +11,32 @@ The coordinating session talks to the user and directs the sessions that do the 
 
 Keep one roster file, for example `SESSIONS.md` next to the spec. Update it in the same turn something changes: a session starts or closes, or a PR opens, is approved or merges. It has these sections:
 
-- Active: a row per session with its stories, Rex session, worktree, PRs and what it's waiting on.
+- Active: a row per session with its stories, Orca terminal handle, worktree, PRs and what it's waiting on.
 - Merge order.
 - Queue: work not started yet, in the order to start it.
 - Waiting on the user.
 - Done.
 
-Its first line names the coordinator by its `ListAgents` name. Workers message that name, so check it before writing the first prompt.
+Its first line gives the coordinator's own terminal handle, `$ORCA_TERMINAL_HANDLE`. Workers send their mail there, so check it before writing the first prompt.
 
-Keep a handoff file beside it, so that a session on another account can take over: what to read, how to start a session, and the limits the user set. A new coordinator messages each worker with its own name.
+Keep a handoff file beside it, so that a session on another account can take over: what to read, how to start a session, and the limits the user set. A new coordinator messages each worker with its own handle.
 
 ## Starting a session
 
 1. Split the work into pull requests as CLAUDE.md describes, each with its own story. Create each story before its session starts, so its branch name carries the ID. A session can own several stories, such as a stack of PRs in one repo.
-2. Create the worktree and the first story's branch from the default branch, then start the session from that worktree. A longrun's stop hook reads `.longrun/` from the directory the session started in, so a session started from a shared checkout runs without it.
-3. Start it in its own Rex session, on the user's work account, named for its first story:
-   `rex new "<name>" -c <worktree> --interactive --keep-open --json -- env CLAUDE_CONFIG_DIR=<work config dir> claude -n "<name>" "$(cat <prompt file>)"`
+2. Create the session's worktree, on the first story's branch from the default branch, and start Claude Code in it with one command. A longrun's stop hook reads `.longrun/` from the directory the session started in, so a session started from a shared checkout runs without it. Name it for its first story:
+   `orca worktree create --repo path:<repo> --name "<name>" --branch <branch> --no-parent --agent claude --surface terminal --prompt "$(cat <prompt file>)" --json`
+   Keep its terminal handle from `launch.outcome.handle`. Orca starts Claude Code with the Claude profile selected in Orca, which must be the user's work account for work repos.
 4. Write the prompt from a shared part that every session gets (for example `prompts/common.md`) and a part for this session. The shared part says:
    - links to the sources: the PRD, spec (and where a local copy is), epic and stories. They're context, not fixed: when the session sees a better approach than they describe, it says so before building, and doesn't follow them or change course quietly;
-   - the coordinator's name, and what to send it: each PR's conceptual model before building it (a longrun sends it from Phase 4), questions the spec doesn't answer, findings that change behavior or the spec, each PR's link, when a PR is ready for a human reviewer, and anything a permission check blocks;
+   - the coordinator's terminal handle, that the session sends it Orca mail (`orca orchestration send --to <handle>`), and what to send: each PR's conceptual model before building it (a longrun sends it from Phase 4), questions the spec doesn't answer, findings that change behavior or the spec, each PR's link, when a PR is ready for a human reviewer, and anything a permission check blocks;
    - that the session is already in its worktree, so a longrun skips its worktree step;
    - that a longrun runs every phase, including opening its own PRs and its automated-review window, and that it never merges or requests human reviewers;
    - the repo's branch, commit and PR conventions;
    - CLAUDE.md's Code Structure and Readable Code rules, as how to write the code from the first commit, not as a cleanup after review.
 
    The session's own part describes the behavior the change needs in the codebase's own words, without naming new concepts for it. It lists its stories in order, which ones stack, and any dependency on work that another session or coordinator owns.
-5. Add it to the roster, then check its pane after a minute to see that it started.
+5. Add it to the roster, then read its screen after a minute to see that it started.
 
 ### How many at once
 
@@ -44,11 +44,11 @@ The user may set a cap on sessions running at once, to stay under a usage limit.
 
 ## Checking on sessions
 
-Each turn, run `ListAgents` and compare it with the roster. A session asking a question shows as waiting and sends no idle notice, so read its pane (`rex capture -s <session> --trim --unwrap`). Dim text after the prompt in a capture is Claude Code's suggestion, not input.
+Each turn, run `orca worktree ps --json` and compare it with the roster. A session asking a question shows as waiting and sends no mail, so read its screen (`orca terminal read --terminal <handle> --screen --json`). Dim text after the prompt is Claude Code's suggestion, not input.
 
 ## Messaging a session
 
-- Address it by its `ListAgents` name, or reply to the `from` of its message.
+- Send Orca mail: `orca orchestration send --to <handle> --subject "<topic>" --body-file <file> --json`. Answer a session's question with `orca orchestration reply --id <message_id> --body-file <file> --json`. Never type into a session's terminal.
 - Make the first line say what the message is about.
 - Give the session the facts it can't see: the PR, the commit, the thread or `file:line`, and the decision. Point to where it can read a review rather than pasting the review.
 - Brief a session with the goal and why, at the level of intent ("comments should read like normal code in this package"), and point it to where it can read more: the PR thread, the spec section, the code. The user's comments are context; pass on what they meant, with their example as an illustration, and ask the user when you're not sure what they meant. Leave the design, names and wording to the session and the codebase. A rule list or a prescribed fix gets followed literally, and a term coined in a brief ends up in the code.

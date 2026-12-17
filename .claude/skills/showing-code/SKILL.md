@@ -10,13 +10,12 @@ A summary of code loses the detail the user needs to judge it, and hides wording
 ## Opening the pane
 
 1. Use a detached worktree at the commit being discussed, so nobody's working copy is involved. Never check out branches in the user's checkout or in another session's worktree.
-   `git -C <repo> fetch -q origin && git -C <repo> worktree add --detach ~/code/worktrees/walkthrough-<pr> <ref>`
+   `git -C <repo> fetch -q origin && git -C <repo> worktree add --detach ~/code/worktrees/<repo name>/walkthrough-<pr> <ref>`
    If that worktree already exists, move it with `git -C <worktree> checkout --detach <ref>`.
-2. Find the chat's Rex session and block in `$REX_SESSION` and `$REX_BLOCK`. When they're empty, list the session's blocks (`rex block list -s <session> --json`) and `rex capture` each one to find the block showing this chat.
-3. Open your own Neovim beside the chat, in the same tab:
-   `rex split -s <session> -b <block> --split=right --ratio 60 --label Code --focus=false -c <worktree> --json -- nvim -R --listen <scratchpad>/code.sock <file>`
-   You own it, so `:only`, splits and `:qa!` are safe in it.
-4. If the user's config has gitsigns, color what changed: `:Gitsigns change_base <base> true` and `:Gitsigns toggle_linehl true`. The base is the merge base for a whole PR, or the commit before the change being discussed. Run `change_base` again in each window after opening a file there.
+2. Open your own Neovim in an Orca pane beside the chat. `$ORCA_TERMINAL_HANDLE` is the chat's own terminal:
+   `orca terminal split --terminal "$ORCA_TERMINAL_HANDLE" --direction vertical --command "nvim -R --listen <scratchpad>/code.sock --cmd 'cd <worktree>' <worktree>/<file>" --json`
+   Keep the pane's handle from `.result.split.handle`. You own the pane, so `:only`, splits and `:qa!` are safe in it.
+3. If the user's config has gitsigns, color what changed: `:Gitsigns change_base <base> true` and `:Gitsigns toggle_linehl true`. The base is the merge base for a whole PR, or the commit before the change being discussed. Run `change_base` again in each window after opening a file there.
 
 ## Driving Neovim
 
@@ -36,4 +35,4 @@ Send keys with `nvim --server <sock> --remote-send '<keys>'`, starting with `<C-
 
 ## Closing
 
-Close the pane when that discussion is over: the user made the decision, or the topic moved on. Run `:qa!` through the socket and remove the socket file; "connection refused" from a pane that already closed is harmless. Remove the worktree with `git -C <repo> worktree remove <worktree>` once no more code from that PR is likely to come up.
+Close the pane when that discussion is over: the user made the decision, or the topic moved on. Run `orca terminal close --terminal <pane handle> --json` and remove the socket file. An error from a pane the user already closed is harmless. Remove the worktree with `git -C <repo> worktree remove <worktree>` once no more code from that PR is likely to come up.

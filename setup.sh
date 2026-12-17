@@ -71,7 +71,6 @@ if [[ $is_mac_os -eq 1 ]]; then
     ".config/aerospace/aerospace.toml"
     ".config/borders/bordersrc"
     ".config/ghostty/theme.conf"
-    ".config/rex/init.lua"
     ".local/bin/code-sweep"
     "Library/LaunchAgents/com.curbol.code-sweep.plist"
   )
@@ -204,8 +203,8 @@ for file in "${linkfiles[@]}"; do
 done
 
 # Work account inherits skills installed directly into the personal account
-# (e.g. by `rex skill setup`). Existing work skills are left alone, and synced/
-# is per-account.
+# (e.g. by `orca skills install`). Existing work skills are left alone, and
+# synced/ is per-account.
 for skill in "$HOME"/.claude/skills/*; do
   name="$(basename "$skill")"
   [[ "$name" == synced ]] && continue
