@@ -9,7 +9,6 @@ fi
 export OSTYPE_LOADED=1
 
 # OS detection logic
-is_windows=0
 is_linux=0
 is_mac_os=0
 is_mac_arm=0
@@ -24,13 +23,10 @@ if [[ "$OSTYPE" == "darwin"* ]]; then
   elif [[ "$arch" == "x86_64" ]]; then
     is_mac_intel=1
   fi
-elif [[ "$OSTYPE" == "cygwin"* || "$OSTYPE" == "msys"* || "$OSTYPE" == "win32"* ]]; then
-  is_windows=1
 else
   is_linux=1
 fi
 
-export is_windows
 export is_linux
 export is_mac_os
 export is_mac_arm

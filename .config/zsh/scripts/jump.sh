@@ -12,13 +12,7 @@ YELLOW='\033[33m'
 RED='\033[31m'
 RESET='\033[0m'
 
-source "${0:a:h}/ostype.sh"
-
-if [[ $is_windows -eq 1 ]]; then
-	export MARKPATH="$HOMEPATH/.marks"
-else
-	export MARKPATH="$HOME/.marks"
-fi
+export MARKPATH="$HOME/.marks"
 
 jump() {
   local mark="$1"
@@ -37,23 +31,14 @@ jump() {
 
     # Create a list of marks with their paths for fzf
     local marks_list=""
-    if [[ $is_windows -eq 1 ]]; then
-      for link in "$MARKPATH"/*; do
-        [[ -f "$link" ]] || continue
-        local markname="${link##*/}"
-        local markpath=$(cat "$link" 2>/dev/null)
-        marks_list+="$markname -> $markpath"$'\n'
-      done
-    else
-      # Use nullglob to handle cases where no matches exist
-      setopt localoptions nullglob
-      for link in "$MARKPATH"/* "$MARKPATH"/.*; do
-        [[ -L "$link" && "${link##*/}" != "." && "${link##*/}" != ".." ]] || continue
-        local markname="${link##*/}"
-        local markpath=$(readlink "$link" 2>/dev/null)
-        marks_list+="$markname -> $markpath"$'\n'
-      done
-    fi
+    # Use nullglob to handle cases where no matches exist
+    setopt localoptions nullglob
+    for link in "$MARKPATH"/* "$MARKPATH"/.*; do
+      [[ -L "$link" && "${link##*/}" != "." && "${link##*/}" != ".." ]] || continue
+      local markname="${link##*/}"
+      local markpath=$(readlink "$link" 2>/dev/null)
+      marks_list+="$markname -> $markpath"$'\n'
+    done
 
     if [[ -z "$marks_list" ]]; then
       echo "No marks available."
@@ -72,11 +57,7 @@ jump() {
     return 1
   fi
 
-  if [[ $is_windows -eq 1 ]]; then
-    local markpath=$(cat "$MARKPATH/$mark") || { echo "No such mark: $mark"; return 1; }
-  else
-    local markpath="$(readlink "$MARKPATH/$mark")" || { echo "No such mark: $mark"; return 1; }
-  fi
+  local markpath="$(readlink "$MARKPATH/$mark")" || { echo "No such mark: $mark"; return 1; }
 
   builtin cd "$markpath" 2>/dev/null || {
     echo "Destination does not exist for mark [$mark]: $markpath"
@@ -93,11 +74,7 @@ mark() {
 
 	# Check if mark already exists
 	if [[ -e "$MARKPATH/$MARK" ]]; then
-		if [[ $is_windows -eq 1 ]]; then
-			local existing_path=$(cat "$MARKPATH/$MARK" 2>/dev/null)
-		else
-			local existing_path=$(readlink "$MARKPATH/$MARK" 2>/dev/null)
-		fi
+		local existing_path=$(readlink "$MARKPATH/$MARK" 2>/dev/null)
 		echo "${YELLOW}Mark '$MARK' already exists -> $existing_path${RESET}"
 		echo "${YELLOW}Overwrite with '$MARK' -> $PWD? (y/n)${RESET}"
 	else
@@ -107,11 +84,7 @@ mark() {
 	read -r response
 	if [[ $response =~ ^[Yy]$ ]]; then
 		command mkdir -p "$MARKPATH"
-		if [[ $is_windows -eq 1 ]]; then
-			echo "$PWD" > "$MARKPATH/$MARK"
-		else
-			command ln -sfn "$PWD" "$MARKPATH/$MARK"
-		fi
+		command ln -sfn "$PWD" "$MARKPATH/$MARK"
 		echo "${GREEN}Mark '$MARK' created.${RESET}"
 	else
 		echo "${RED}Cancelled.${RESET}"
@@ -133,20 +106,12 @@ unmark() {
 	fi
 
 	# Get the mark path for display
-	if [[ $is_windows -eq 1 ]]; then
-		local markpath=$(cat "$MARKPATH/$mark" 2>/dev/null)
-	else
-		local markpath=$(readlink "$MARKPATH/$mark" 2>/dev/null)
-	fi
+	local markpath=$(readlink "$MARKPATH/$mark" 2>/dev/null)
 
 	echo "${RED}Unmark '$mark' -> $markpath? (y/n)${RESET}"
 	read -r response
 	if [[ $response =~ ^[Yy]$ ]]; then
-		if [[ $is_windows -eq 1 ]]; then
-			rm "$MARKPATH/$mark"
-		else
-			LANG= command rm "$MARKPATH/$mark"
-		fi
+		LANG= command rm "$MARKPATH/$mark"
 		echo "${GREEN}Mark '$mark' removed.${RESET}"
 	else
 		echo "${RED}Cancelled.${RESET}"
@@ -157,29 +122,16 @@ marks() {
   setopt localoptions nullglob
   local link max=0
 
-  if [[ $is_windows -eq 1 ]]; then
-    for link in "$MARKPATH"/*; do
-      (( ${#link##*/} > max )) && max=${#link##*/}
-    done
-    local printf_markname_template="$(printf -- "%%%us" "$max")"
+  for link in "$MARKPATH"/{,.}*; do
+    (( ${#link##*/} > max )) && max=${#link##*/}
+  done
+  local printf_markname_template="$(printf -- "%%%us" "$max")"
 
-    for link in "$MARKPATH"/*; do
-      local markname=$(printf -- "$printf_markname_template" "${link##*/}")
-      local markpath=$(cat "$link")
-      printf -- "%s -> %s\n" "$markname" "$markpath"
-    done
-  else
-    for link in "$MARKPATH"/{,.}*; do
-      (( ${#link##*/} > max )) && max=${#link##*/}
-    done
-    local printf_markname_template="$(printf -- "%%%us" "$max")"
-
-    for link in "$MARKPATH"/{,.}*; do
-      local markname=$(printf -- "$printf_markname_template" "${link##*/}")
-      local markpath=$(readlink "$link")
-      printf -- "%s -> %s\n" "$markname" "$markpath"
-    done
-  fi
+  for link in "$MARKPATH"/{,.}*; do
+    local markname=$(printf -- "$printf_markname_template" "${link##*/}")
+    local markpath=$(readlink "$link")
+    printf -- "%s -> %s\n" "$markname" "$markpath"
+  done
 }
 
 _completemarks() {

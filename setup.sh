@@ -117,16 +117,7 @@ create_symlink() {
 
   # Create the symlink
   echo -e "${COLOR_GREEN}Creating symlink:${COLOR_RESET} $dest ${COLOR_CYAN}->${COLOR_RESET} $src"
-  if [[ $is_windows -eq 1 ]]; then
-    # Use mklink for Windows
-    if [[ -d "$src" ]]; then
-      cmd //c "mklink /D $(cygpath -w "$dest") $(cygpath -w "$src")"
-    else
-      cmd //c "mklink $(cygpath -w "$dest") $(cygpath -w "$src")"
-    fi
-  else
-    ln -s "$src" "$dest"
-  fi
+  ln -s "$src" "$dest"
 }
 
 install_arch_packages() {

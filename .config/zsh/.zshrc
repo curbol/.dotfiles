@@ -31,7 +31,7 @@ if [ -f ~/.config/zsh/.zshrc.local ]; then
 fi
 if [ -n "$GIT_SIGNING_KEY_ID" ]; then # Set GPG signing key in git config if defined
   {
-    local_git_config_file="$HOME/.gitconfig.local"
+    local_git_config_file="$HOME/.gitconfig_local"
     [[ ! -f "$local_git_config_file" ]] && touch "$local_git_config_file"
     current_git_signing_key=$(git config --file "$local_git_config_file" --get user.signingkey 2>/dev/null)
     if [ "$current_git_signing_key" != "$GIT_SIGNING_KEY_ID" ]; then
@@ -44,6 +44,7 @@ fi
 
 # ------------------------------------------------------------------------------
 # Load Scripts
+source "${ZDOTDIR}/scripts/ostype.sh"
 source "${ZDOTDIR}/scripts/jump.sh"
 # ------------------------------------------------------------------------------
 

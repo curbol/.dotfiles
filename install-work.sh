@@ -11,7 +11,7 @@ log() { echo -e "${COLOR_GREEN}==>${COLOR_RESET} $1"; }
 
 if [[ $is_mac_os -eq 1 ]]; then
   log "Installing work tools..."
-  brew install terraform kubectl awscli
+  brew bundle --file="$DOTFILES_DIR/Brewfile.work"
 
 elif [[ $is_linux -eq 1 ]]; then
   log "Installing work tools..."

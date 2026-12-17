@@ -31,7 +31,7 @@ install_packages() {
 
   elif [[ $is_linux -eq 1 ]]; then
     local pacman_pkgs=(
-      git zsh tmux neovim lazygit github-cli
+      git zsh tmux neovim lazygit
       starship fzf ripgrep fd jq cmake wget
       wl-clipboard luarocks gnupg pinentry mise
     )
@@ -71,15 +71,11 @@ install_packages() {
 # ------------------------------------------------------------------------------
 # Mise (language runtimes)
 # ------------------------------------------------------------------------------
-install_mise() {
-  # Mac: installed via Brewfile above
-  # Linux: installed via pacman above
+# Runs after setup.sh, which symlinks the tool list to ~/.config/mise/config.toml.
+install_mise_tools() {
   if command -v mise >/dev/null 2>&1; then
     log "Installing mise tools..."
-    mise use -g node@lts
-    mise use -g python@latest
-    mise use -g go@latest
-    mise use -g zig@latest
+    mise install
   fi
 }
 
@@ -242,7 +238,6 @@ run_setup() {
 
 # ------------------------------------------------------------------------------
 install_packages
-install_mise
 set_default_shell
 set_font
 setup_timezone
@@ -252,5 +247,6 @@ setup_nvidia
 setup_mac_settings
 clone_repos
 run_setup
+install_mise_tools
 
 echo -e "${COLOR_BLUE}Install complete!${COLOR_RESET}"

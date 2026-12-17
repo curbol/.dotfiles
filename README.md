@@ -34,7 +34,6 @@ Use `--force` to overwrite locally copied files (e.g. `.zshrc.local`):
 
 - [macOS](docs/mac.md)
 - [Linux](docs/linux.md)
-- [Windows](docs/windows.md)
 
 ## Support
 

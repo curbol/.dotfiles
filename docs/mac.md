@@ -2,19 +2,13 @@
 
 ## Setup
 
-1. Install Homebrew:
-
-   ```sh
-   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-   ```
-
-2. Clone dotfiles:
+1. Clone dotfiles:
 
    ```sh
    git clone https://github.com/curbol/.dotfiles.git ~/code/.dotfiles
    ```
 
-3. Run install:
+2. Run install (installs Homebrew if missing):
 
    ```sh
    ~/code/.dotfiles/install.sh

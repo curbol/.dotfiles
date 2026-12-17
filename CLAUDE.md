@@ -30,8 +30,8 @@ Secrets are deliberately not reproducible from this repo. A reformat still needs
 
 - **Symlinked files** (`linkfiles` array in `setup.sh`): Shared configs tracked in git. Changes here propagate immediately.
 - **Copied files** (`copyfiles` array in `setup.sh`): Templates for machine-specific or secret-containing files. Won't overwrite existing copies without `--force`.
-- **`scripts/`**: Shared shell utilities sourced by other configs
-  - `ostype.sh` — OS detection flags (`is_mac_os`, `is_mac_arm`, `is_mac_intel`, `is_windows`, `is_linux`)
+- **`.config/zsh/scripts/`**: Shared shell utilities sourced by other configs
+  - `ostype.sh` — OS detection flags (`is_mac_os`, `is_mac_arm`, `is_mac_intel`, `is_linux`)
   - `jump.sh` — Directory bookmarking system (`jump`, `mark`, `unmark`, `marks`)
 - **`docs/`**: Platform-specific setup guides (mac.md, linux.md)
 
@@ -41,7 +41,7 @@ Secrets are deliberately not reproducible from this repo. A reformat still needs
 
 1. Starship prompt
 2. Secrets from `.zshrc.local` (copied, not symlinked — contains API keys)
-3. `jump.sh` for directory bookmarks (which sources `ostype.sh`)
+3. `ostype.sh` for OS detection, then `jump.sh` for directory bookmarks
 4. Homebrew (Mac only)
 5. Tool-specific aliases and env vars
 6. Antidote plugin manager with plugins from `.zsh_plugins.txt`
@@ -123,7 +123,7 @@ Merge upstream changes you want into the tracked dotfile (for symlinked configs)
 
 ## Cross-Platform Support
 
-`scripts/ostype.sh` provides OS detection flags. `setup.sh` has platform-specific symlink blocks for Mac (`is_mac_os`) and Linux (`is_linux`). On Linux, a subset of Hyprland configs is tracked here (see the `is_linux` block in `setup.sh`); the rest stay Omarchy-seeded in `~/.config/hypr/`.
+`.config/zsh/scripts/ostype.sh` provides OS detection flags. `setup.sh` has platform-specific symlink blocks for Mac (`is_mac_os`) and Linux (`is_linux`). On Linux, a subset of Hyprland configs is tracked here (see the `is_linux` block in `setup.sh`); the rest stay Omarchy-seeded in `~/.config/hypr/`.
 
 Track only genuine deviations from a fresh Omarchy install. Anything that merely restates a default is dead weight that silently diverges as upstream moves, so when a local value and a new default disagree without a reason, take the default. For `hypr/*.lua` this is cheap: Omarchy loads its own defaults first and `hl.config()` merges per key, so a partial override leaves the surrounding defaults intact.
 

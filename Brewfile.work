@@ -1,0 +1,25 @@
+# Work tools, installed by install-work.sh
+
+# Infrastructure and access
+brew "awscli"
+brew "kubernetes-cli"
+brew "teleport"
+brew "terraform"
+brew "sops"
+brew "age"
+cask "gcloud-cli"
+
+# Local development
+brew "tilt"
+brew "direnv"
+brew "mkcert"
+brew "postgresql@14"
+brew "yarn"
+
+# Go
+brew "golangci-lint"
+brew "delve"
+
+# Review and worktrees
+brew "worktrunk"
+cask "coderabbit"
