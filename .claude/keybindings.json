@@ -8,6 +8,12 @@
         "shift+enter": "chat:newline",
         "ctrl+j": "chat:newline"
       }
+    },
+    {
+      "context": "Chat",
+      "bindings": {
+        "ctrl+alt+g": "command:orca-agent-view"
+      }
     }
   ]
 }
