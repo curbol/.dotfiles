@@ -89,7 +89,11 @@ cmd-shift-n = 'exec-and-forget open -a /Applications/Notion.app'
 cmd-shift-t = 'exec-and-forget open -a /Applications/Ghostty.app'
 cmd-shift-m = 'exec-and-forget open -a /Applications/Messages.app'
 
-# Workspace 1: Notion, Slack
+# Workspace 1: Chrome, Notion, Slack
+[[on-window-detected]]
+if.app-id = 'com.google.Chrome'
+run = ['move-node-to-workspace 1']
+
 [[on-window-detected]]
 if.app-id = 'notion.id'
 run = ['move-node-to-workspace 1']
@@ -98,7 +102,11 @@ run = ['move-node-to-workspace 1']
 if.app-id = 'com.tinyspeck.slackmacgap'
 run = ['move-node-to-workspace 1']
 
-# Workspace 2: Terminal
+# Workspace 2: Orca, Terminal
+[[on-window-detected]]
+if.app-id = 'com.stablyai.orca'
+run = ['move-node-to-workspace 2']
+
 [[on-window-detected]]
 if.app-id = 'com.mitchellh.ghostty'
 run = ['move-node-to-workspace 2']
