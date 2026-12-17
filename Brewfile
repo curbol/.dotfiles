@@ -23,6 +23,7 @@ cask "slack"
 cask "discord"
 cask "tidal"
 cask "bitwarden"
+cask "dropbox"
 
 # CLI tools
 brew "git"
