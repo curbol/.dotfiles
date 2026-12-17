@@ -105,3 +105,35 @@ gpg --armor --export XXXXXXXXXXXXXXXX
 ```
 
 Add the public key to GitHub under Settings > SSH and GPG keys.
+
+## Always-On Mac (Remote Workhorse)
+
+For a Mac that stays on and is used from another Mac over Orca, SSH and Screen Sharing.
+
+### Power
+
+```sh
+sudo pmset -a sleep 0 disksleep 0 displaysleep 10 womp 1 autorestart 1
+```
+
+| Setting | Effect |
+|---|---|
+| `sleep 0` | The system never sleeps; only the display does |
+| `womp 1` | Wake for network access |
+| `autorestart 1` | Start up again after a power failure |
+
+With FileVault on, a restart stops at the FileVault login screen until someone types the password at the Mac, so remote access is down after a power failure. For a planned restart from a remote session, use `sudo fdesetup authrestart`, which skips that screen once.
+
+### Sharing
+
+In System Settings > General > Sharing, turn on:
+
+- Remote Login, for `ssh curtis@<host>.local`
+- Screen Sharing, for the Screen Sharing app on the other Mac (`vnc://<host>.local`)
+
+### Orca
+
+1. On the always-on Mac, open Orca > Settings > Remote Orca Servers, click **Share** beside **Share this computer**, choose **Another device**, pick the Tailscale address (`100.x.y.z`, or the LAN address until Tailscale is set up), and copy the access link.
+1. On the other Mac, add the server from that link in the same settings page.
+
+Sign in to Claude Code, `gh`, `tsh` and other CLIs on the always-on Mac; logins on the other Mac don't carry over.
