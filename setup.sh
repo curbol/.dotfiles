@@ -99,7 +99,16 @@ copyfiles=(
   ".config/zsh/.zshrc.local"
   ".config/gladmin/config.yaml"
   ".gitconfig_local"
-  ".marks"
+)
+
+# Default jump marks as "name:path", with the path relative to $HOME
+marks=(
+  "code:code"
+  "config:.config"
+  "dotfiles:code/.dotfiles"
+  "home:"
+  "notes:code/notes"
+  "nvim:.config/nvim"
 )
 
 create_symlink() {
@@ -212,6 +221,16 @@ for file in "${copyfiles[@]}"; do
   dest="$HOME/$file"
 
   copy_file "$src" "$dest" "$force_overwrite_copy"
+done
+
+# Create the default jump marks, leaving any other marks in place
+mkdir -p "$HOME/.marks"
+for entry in "${marks[@]}"; do
+  name="${entry%%:*}"
+  target="$HOME/${entry#*:}"
+  target="${target%/}"
+  echo -e "${COLOR_GREEN}Creating mark:${COLOR_RESET} $name ${COLOR_CYAN}->${COLOR_RESET} $target"
+  ln -sfn "$target" "$HOME/.marks/$name"
 done
 
 if [[ $is_mac_os -eq 1 ]]; then
