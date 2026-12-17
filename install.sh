@@ -193,8 +193,6 @@ setup_mac_settings() {
   if [[ $is_mac_os -eq 1 ]]; then
     log "Configuring macOS settings..."
     defaults write .GlobalPreferences com.apple.mouse.scaling -1
-    # Ctrl+Shift+C copies the page URL (File > Share > Copy Link), as on Linux
-    defaults write com.google.Chrome NSUserKeyEquivalents -dict-add "Copy Link" "^\$c"
   fi
 }
 
