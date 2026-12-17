@@ -1,7 +1,4 @@
 {
-  "env": {
-    "PONYTAIL_DEFAULT_MODE": "lite"
-  },
   "attribution": {
     "sessionUrl": false
   },
