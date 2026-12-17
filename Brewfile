@@ -22,6 +22,7 @@ cask "mac-mouse-fix"
 cask "slack"
 cask "discord"
 cask "tidal"
+cask "bitwarden"
 
 # CLI tools
 brew "git"
