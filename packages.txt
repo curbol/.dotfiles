@@ -13,6 +13,7 @@ zsh
 
 # Coding agents
 opencode
+stably-orca-bin
 rtk
 
 # Gamedev

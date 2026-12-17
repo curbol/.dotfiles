@@ -10,7 +10,7 @@ A summary of code loses the detail the user needs to judge it, and hides wording
 ## Opening the pane
 
 1. Use a detached worktree at the commit being discussed, so nobody's working copy is involved. Never check out branches in the user's checkout or in another session's worktree.
-   `git -C <repo> fetch -q origin && git -C <repo> worktree add --detach ~/code/worktrees/<repo name>/walkthrough-<pr> <ref>`
+   `git -C <repo> fetch -q origin && git -C <repo> worktree add --detach ~/code/scratch/walkthrough-<repo name>-<pr> <ref>`
    If that worktree already exists, move it with `git -C <worktree> checkout --detach <ref>`.
 2. Open your own Neovim in an Orca pane beside the chat. `$ORCA_TERMINAL_HANDLE` is the chat's own terminal:
    `orca terminal split --terminal "$ORCA_TERMINAL_HANDLE" --direction vertical --command "nvim -R --listen <scratchpad>/code.sock --cmd 'cd <worktree>' <worktree>/<file>" --json`
