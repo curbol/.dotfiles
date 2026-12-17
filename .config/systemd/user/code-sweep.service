@@ -1,0 +1,6 @@
+[Unit]
+Description=Delete stale scratch dirs under ~/code/scratch
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/code-sweep

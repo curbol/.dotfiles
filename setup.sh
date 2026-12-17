@@ -63,6 +63,7 @@ linkfiles=(
   ".orca/keybindings.json"
   ".zshenv"
   ".config/mise/config.toml"
+  ".local/bin/code-sweep"
 )
 
 # macOS-only symlinks
@@ -71,7 +72,6 @@ if [[ $is_mac_os -eq 1 ]]; then
     ".config/aerospace/aerospace.toml"
     ".config/borders/bordersrc"
     ".config/ghostty/theme.conf"
-    ".local/bin/code-sweep"
     "Library/LaunchAgents/com.curbol.code-sweep.plist"
   )
 fi
@@ -80,6 +80,8 @@ fi
 if [[ $is_linux -eq 1 ]]; then
   linkfiles+=(
     ".config/ghostty/linux.conf"
+    ".config/systemd/user/code-sweep.service"
+    ".config/systemd/user/code-sweep.timer"
     ".config/hypr/autostart.lua"
     ".config/hypr/hyprsunset.conf"
     ".config/hypr/input.lua"
@@ -238,6 +240,12 @@ if [[ $is_mac_os -eq 1 ]]; then
   launchctl bootout "gui/$(id -u)" "$agent" 2>/dev/null
   launchctl bootstrap "gui/$(id -u)" "$agent" &&
     echo -e "${COLOR_GREEN}Loaded launch agent:${COLOR_RESET} $agent"
+fi
+
+if [[ $is_linux -eq 1 ]]; then
+  systemctl --user daemon-reload
+  systemctl --user enable --now code-sweep.timer &&
+    echo -e "${COLOR_GREEN}Enabled systemd timer:${COLOR_RESET} code-sweep.timer"
 fi
 
 if [[ $install_packages -eq 1 ]]; then

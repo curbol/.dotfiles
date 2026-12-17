@@ -7,6 +7,7 @@
 # Shell and CLI
 git-delta
 git-lfs
+lsof
 tree
 wget
 zsh
