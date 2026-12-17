@@ -19,7 +19,7 @@
 | `cmd+j` | Split horizontal |
 | `cmd+minus` / `cmd+equal` | Resize smart -/+ |
 | `cmd+w` | Close window |
-| `cmd+shift+b` | Open Zen Browser |
+| `cmd+shift+b` | Open Chrome |
 | `cmd+shift+s` | Open Slack |
 | `cmd+shift+n` | Open Notion |
 | `cmd+shift+t` | Open Ghostty |

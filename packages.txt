@@ -33,7 +33,7 @@ steam
 # Desktop apps
 ghostty
 high-tide
-zen-browser-bin
+google-chrome
 
 # Dictation, bound to push-to-talk
 voxtype-bin
