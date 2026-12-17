@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "keybindings": {
+    "terminal.splitDown": "Alt+Enter",
+    "terminal.splitRight": "Alt+Shift+Enter",
+    "terminal.closePane": "Alt+Escape",
+    "terminal.focusNextPane": ["Ctrl+Alt+ArrowRight", "Ctrl+Alt+ArrowDown"],
+    "terminal.focusPreviousPane": ["Ctrl+Alt+ArrowLeft", "Ctrl+Alt+ArrowUp"],
+    "tab.selectByIndex": "Alt+1",
+    "tab.nextAllTypes": "Alt+ArrowRight",
+    "tab.previousAllTypes": "Alt+ArrowLeft",
+    "worktree.navigateUp": "Alt+ArrowUp",
+    "worktree.navigateDown": "Alt+ArrowDown"
+  },
+  "platforms": {
+    "darwin": {},
+    "linux": {},
+    "win32": {}
+  }
+}

@@ -60,6 +60,7 @@ linkfiles=(
   ".ideavimrc"
   ".markdownlint.jsonc"
   ".npmrc"
+  ".orca/keybindings.json"
   ".zshenv"
   ".config/mise/config.toml"
 )
