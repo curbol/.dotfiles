@@ -10,7 +10,10 @@
     "tab.nextAllTypes": "Alt+ArrowRight",
     "tab.previousAllTypes": "Alt+ArrowLeft",
     "worktree.navigateUp": "Alt+ArrowUp",
-    "worktree.navigateDown": "Alt+ArrowDown"
+    "worktree.navigateDown": "Alt+ArrowDown",
+    "worktree.history.back": "Ctrl+Alt+Minus",
+    "worktree.history.forward": "Ctrl+Alt+Equal",
+    "botItem.back": null
   },
   "platforms": {
     "darwin": {},
