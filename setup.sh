@@ -13,7 +13,6 @@ source "$(cd "$(dirname "$0")" && pwd)/.config/zsh/scripts/ostype.sh"
 
 # Initialize flags
 force_overwrite_copy=0
-install_packages=0
 
 # Parse command-line options
 while [[ $# -gt 0 ]]; do
@@ -22,12 +21,9 @@ while [[ $# -gt 0 ]]; do
     force_overwrite_copy=1
     echo -e "${COLOR_YELLOW}Force overwrite enabled for copied files.${COLOR_RESET}"
     ;;
-  --packages)
-    install_packages=1
-    ;;
   *)
     echo -e "${COLOR_RED}Unknown option:${COLOR_RESET} $1"
-    echo "Usage: sh setup.sh [--force] [--packages]"
+    echo "Usage: sh setup.sh [--force]"
     exit 1
     ;;
   esac
@@ -131,36 +127,6 @@ create_symlink() {
   ln -s "$src" "$dest"
 }
 
-install_arch_packages() {
-  local list="$dotfiles_dir/packages.txt"
-  local packages=()
-  local line
-
-  if [[ ! -f "$list" ]]; then
-    echo -e "${COLOR_RED}Missing package list:${COLOR_RESET} $list"
-    return 1
-  fi
-
-  if ! command -v yay >/dev/null 2>&1; then
-    echo -e "${COLOR_RED}yay not found.${COLOR_RESET} Install an AUR helper before using --packages."
-    return 1
-  fi
-
-  while IFS= read -r line; do
-    line="${line%%#*}"
-    line="${line//[[:space:]]/}"
-    [[ -n "$line" ]] && packages+=("$line")
-  done <"$list"
-
-  if [[ ${#packages[@]} -eq 0 ]]; then
-    echo -e "${COLOR_YELLOW}No packages listed in${COLOR_RESET} $list"
-    return 0
-  fi
-
-  echo -e "${COLOR_GREEN}Installing ${#packages[@]} packages from${COLOR_RESET} packages.txt"
-  yay -S --needed "${packages[@]}"
-}
-
 copy_file() {
   local src=$1
   local dest=$2
@@ -246,14 +212,6 @@ if [[ $is_linux -eq 1 ]]; then
   systemctl --user daemon-reload
   systemctl --user enable --now code-sweep.timer &&
     echo -e "${COLOR_GREEN}Enabled systemd timer:${COLOR_RESET} code-sweep.timer"
-fi
-
-if [[ $install_packages -eq 1 ]]; then
-  if [[ $is_linux -eq 1 ]]; then
-    install_arch_packages
-  else
-    echo -e "${COLOR_YELLOW}Skipping --packages:${COLOR_RESET} packages.txt is Arch-only."
-  fi
 fi
 
 echo -e "${COLOR_BLUE}Dotfiles have been processed!${COLOR_RESET}"

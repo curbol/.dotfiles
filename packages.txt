@@ -1,5 +1,5 @@
 # Arch packages installed on top of Omarchy's defaults, for rebuilding a machine
-# after a reformat. Install with: sh setup.sh --packages
+# after a reformat. install.sh installs whatever here is missing.
 #
 # Everything goes through yay, which handles repo and AUR packages alike.
 # Omarchy's own packages are omitted; a fresh Omarchy install already has them.

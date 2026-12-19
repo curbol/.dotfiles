@@ -30,40 +30,18 @@ install_packages() {
     brew bundle --file="$DOTFILES_DIR/Brewfile"
 
   elif [[ $is_linux -eq 1 ]]; then
-    local pacman_pkgs=(
-      git zsh tmux neovim lazygit
-      starship fzf ripgrep fd jq cmake wget
-      wl-clipboard luarocks gnupg pinentry mise
-    )
     local to_install=()
-    for pkg in "${pacman_pkgs[@]}"; do
-      pacman -Q "$pkg" &>/dev/null || to_install+=("$pkg")
-    done
+    local line
+    while IFS= read -r line; do
+      line="${line%%#*}"
+      line="${line//[[:space:]]/}"
+      [[ -n "$line" ]] && ! pacman -Q "$line" &>/dev/null && to_install+=("$line")
+    done <"$DOTFILES_DIR/packages.txt"
     if [[ ${#to_install[@]} -gt 0 ]]; then
-      log "Installing packages: ${to_install[*]}"
-      sudo pacman -S --noconfirm --needed "${to_install[@]}"
+      log "Installing packages from packages.txt: ${to_install[*]}"
+      yay -S --needed "${to_install[@]}"
     else
-      skip "all pacman packages already installed"
-    fi
-
-    if ! command -v yay >/dev/null 2>&1; then
-      log "Installing yay (AUR helper)..."
-      rm -rf /tmp/yay-install
-      git clone https://aur.archlinux.org/yay.git /tmp/yay-install
-      (cd /tmp/yay-install && makepkg -si --noconfirm)
-      rm -rf /tmp/yay-install
-    fi
-
-    local aur_pkgs=(maplemono-nf rtk-ai-bin)
-    local aur_to_install=()
-    for pkg in "${aur_pkgs[@]}"; do
-      pacman -Q "$pkg" &>/dev/null || aur_to_install+=("$pkg")
-    done
-    if [[ ${#aur_to_install[@]} -gt 0 ]]; then
-      log "Installing AUR packages: ${aur_to_install[*]}"
-      yay -S --noconfirm "${aur_to_install[@]}"
-    else
-      skip "all AUR packages already installed"
+      skip "all packages from packages.txt already installed"
     fi
   fi
 }
