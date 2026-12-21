@@ -141,6 +141,7 @@ These apply to everything I write: replies, docs, PR text, code comments and bri
 
 ### Commits and Pull Requests
 
+- Commit and push a change without asking once it's made. Hold off only when it isn't clear I wanted the change.
 - Create new commits to fix mistakes. Never amend pushed commits or force push.
 - Lean toward one PR per concept a reviewer can judge on its own. A PR includes the code that uses what it adds, so a reviewer isn't left asking where a new service or helper will be used. Don't split one concept just to make PRs smaller, and don't combine unrelated changes. When pieces have to merge around the same time anyway, a few larger PRs are easier to review than many small ones.
 - PR titles use imperative mood ("Add", "Fix", "Update", not "Added", "Fixes"), a capital first letter, and no period at the end.
