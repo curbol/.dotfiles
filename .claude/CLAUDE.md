@@ -134,7 +134,7 @@ These apply to everything I write: replies, docs, PR text, code comments and bri
 ### Branches
 
 - Know the current branch before making file changes; the session's git status reports it.
-- Personal repos (`github.com/curbol/*`): commit and push finished changes to `main` without asking. Only branch to isolate a multi-commit feature for clean history, or to keep a safety point before risky work.
+- Personal repos (`github.com/curbol/*`): commit and push directly to `main`. Only branch to isolate a multi-commit feature for clean history, or to keep a safety point before risky work.
 - Team/work repos (`github.com/sagansystems/*`, `github.com/gladly/*`): if on `master`/`main`, create a feature branch first. If on a branch for unrelated or completed work, ask before creating a new one.
 - Prefix branch names with `curbol/`.
 - Base new branches off `master`/`main` unless specified otherwise, and `git pull` after checking out the base.
