@@ -108,17 +108,18 @@ Add the public key to GitHub under Settings > SSH and GPG keys.
 
 ## Always-On Mac (Remote Workhorse)
 
-For a Mac that stays on and is used from another Mac over Orca, SSH and Screen Sharing.
+For a Mac that stays on and is used from another Mac over Orca, SSH, Screen Sharing and Sunshine.
 
 ### Power
 
 ```sh
-sudo pmset -a sleep 0 disksleep 0 displaysleep 10 womp 1 autorestart 1
+sudo pmset -a sleep 0 disksleep 0 displaysleep 0 womp 1 autorestart 1
 ```
 
 | Setting | Effect |
 |---|---|
-| `sleep 0` | The system never sleeps; only the display does |
+| `sleep 0` | The system never sleeps |
+| `displaysleep 0` | The display never sleeps |
 | `womp 1` | Wake for network access |
 | `autorestart 1` | Start up again after a power failure |
 
@@ -130,6 +131,23 @@ In System Settings > General > Sharing, turn on:
 
 - Remote Login, for `ssh curtis@<host>.local`
 - Screen Sharing, for the Screen Sharing app on the other Mac (`vnc://<host>.local`)
+
+### Sunshine
+
+Streams the desktop to Moonlight on the other Mac.
+
+1. Install [Sunshine-macOS-arm64.dmg](https://github.com/LizardByte/Sunshine/releases/latest/download/Sunshine-macOS-arm64.dmg) and open Sunshine.
+1. In System Settings > Privacy & Security, allow Sunshine under Screen & System Audio Recording, and under Accessibility for mouse and keyboard control. macOS 27.3 calls Accessibility "System & App Protection Override".
+1. Quit and reopen Sunshine, then create a login at `https://localhost:47990`.
+1. Start Sunshine at login:
+
+   ```sh
+   osascript -e 'tell application "System Events" to make login item at end with properties {path:"/Applications/Sunshine.app", hidden:false}'
+   ```
+
+1. In Moonlight, select the Mac and enter the PIN it shows on the PIN page of Sunshine's web UI.
+
+With no display attached, macOS provides a virtual display whose only mode is 1920x1080.
 
 ### Orca
 
