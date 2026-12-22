@@ -147,7 +147,16 @@ Streams the desktop to Moonlight on the other Mac.
 
 1. In Moonlight, select the Mac and enter the PIN it shows on the PIN page of Sunshine's web UI.
 
-With no display attached, macOS provides a virtual display whose only mode is 1920x1080.
+With no display attached, macOS provides a virtual display whose only mode is 1920x1080. To stream at 4K, create a larger one with [SimpleDisplay](https://github.com/SamuelRioTz/SimpleDisplay/releases/latest), which restores it each time the app starts:
+
+```sh
+open 'simpledisplay://create?width=3840&height=2160&name=Sunshine4K&refresh=60'
+osascript -e 'tell application "System Events" to make login item at end with properties {path:"/Applications/SimpleDisplay.app", hidden:false}'
+```
+
+Set Moonlight's resolution to 4K to match.
+
+If windows jump or are the wrong size after a display change, quit and reopen AeroSpace. It keeps the old screen size when one display replaces another ([AeroSpace#2405](https://github.com/nikitabobko/AeroSpace/pull/2405)).
 
 ### Orca
 
