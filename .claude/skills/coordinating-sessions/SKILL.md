@@ -24,7 +24,7 @@ Keep a handoff file beside it, so that a session on another account can take ove
 ## Starting a session
 
 1. Split the work into pull requests as CLAUDE.md describes, each with its own story. Create each story before its session starts, so its branch name carries the ID. A session can own several stories, such as a stack of PRs in one repo.
-2. Create the session's worktree, on the first story's branch from the default branch, and start Claude Code in it with one command. A longrun's stop hook reads `.longrun/` from the directory the session started in, so a session started from a shared checkout runs without it. Name it for its first story:
+2. Create the session's worktree, on the first story's branch from the default branch, and start Claude Code in it with one command. Name it for its first story:
    `orca worktree create --repo path:<repo> --name "<name>" --branch <branch> --no-parent --agent claude --surface terminal --prompt "$(cat <prompt file>)" --json`
    Keep its terminal handle from `launch.outcome.handle`. Orca starts Claude Code with the Claude profile selected in Orca, which must be the user's work account for work repos.
 4. Write the prompt from a shared part that every session gets (for example `prompts/common.md`) and a part for this session. The shared part says:

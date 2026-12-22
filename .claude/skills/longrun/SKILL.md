@@ -34,7 +34,7 @@ reading them.
     ├── BRIEF.md       problem, use-cases, clarifying Q&A
     ├── CONTEXT.md     exploration findings
     ├── PLAN.md        the living plan
-    ├── TASKS.md       the checklist the Stop hook reads; see "Staying on the leash"
+    ├── TASKS.md       the Phase 5 task checklist
     ├── DECISIONS.md   your inbox: open questions • to apply • push/PR/merge
     ├── LEDGER.md      agent notes: settled calls • contested calls • known issues • loop log
     └── REPORT.md      final synthesis
@@ -84,10 +84,7 @@ manage", "Role scoping").
    `orca worktree create --repo path:<repo> --name longrun-<slug> --branch <prefix>/longrun-<slug> --no-parent --json`
    (when a Shortcut story exists, use `<prefix>/sc-XXXXXX/longrun-<slug>`).
    Its path is in the result's `id` (`<repoId>::<path>`).
-   Work exclusively in the worktree. The run's Stop hook reads `.longrun/`
-   from the directory the session started in, so when setup creates the
-   worktree, the human restarts the session from it (a coordinating session
-   already starts the run there).
+   Work exclusively in the worktree.
 3. Create `.longrun/`, then exclude it so it can never be committed. Ask git
    where the exclude file is rather than composing the path: a linked
    worktree's own git dir holds no `info/`, and git reads the shared one from
@@ -100,27 +97,6 @@ manage", "Role scoping").
    `NOT EXCLUDED` stops setup: fix it with the human before Phase 1, since
    the first `git add -A` of a run that gets this wrong commits the run's
    own state onto the branch.
-
-4. **Write `.longrun/TASKS.md` now, before Phase 1**, seeded with the phases this
-   run will actually execute, one `- [ ]` each:
-
-       - [ ] Phase 1 clarify
-       - [ ] Phase 2 preflight
-       - [ ] Phase 3 explore
-       - [ ] Phase 4 plan and review loop
-       - [ ] Phase 5 implement
-       - [ ] Phase 6 completeness loop
-       - [ ] Phase 7 QA loop
-       - [ ] Phase 8 self-review loop
-       - [ ] Phase 9 pull requests
-       - [ ] Phase 10 automated-review window
-       - [ ] Phase 11 report
-
-   **The file must exist from the start, not from Phase 5.** The Stop hook is
-   inert without it, so seeding it late leaves Phases 3 and 4 unprotected, and
-   Phase 4 is where stopping is most tempting: a review loop offers a natural
-   hand-back point after every single round. Phase 5 expands its line into the
-   real task list rather than creating the file.
 
 ## Phase 1: Clarify
 
@@ -148,67 +124,11 @@ not by assuming:
   `caffeinate -ims -w $PPID &` from the Bash tool, where `$PPID` is the
   session's own process. A sleeping host kills every in-flight subagent
   mid-stream; the displays may still sleep and lock.
-- Loop closure: confirm that a Stop hook runs `keep-going.mjs`: either the
-  longrun plugin is enabled (it registers the hook), or `hooks.Stop` in
-  `~/.claude/settings.json` (or the work config's,
-  `$CLAUDE_CONFIG_DIR/settings.json`) names it. Without it nothing holds
-  the run open and the autonomous phases decay into a supervised one, one
-  turn at a time.
-
-  **No Stop hook running `keep-going.mjs` means the run is not leash-ready.
-  Say so and stop**, rather than starting and discovering it at Phase 5.
-
-  Also confirm `.longrun/TASKS.md` exists, since the hook is inert without
-  it. See "Staying on the leash".
 - Announce going autonomous: tell the human the leash is on and anything
   needing them will be parked in `DECISIONS.md` from here.
 
 If any item fails, fix it with the human now; never start the autonomous
 phases on a known-broken leash.
-
-## Staying on the leash
-
-An interactive turn ends whenever the model stops emitting tool calls.
-Nothing about saying "continuing with the next task" makes the next task
-happen: the turn is already over, and control is back with the human. A run
-told to work for hours will otherwise finish a phase, write a summary, and
-stop, over and over, and no amount of instruction in this file prevents it.
-
-So it is mechanical. The longrun plugin registers a `Stop` hook,
-`scripts/keep-going.mjs`, which refuses the stop while
-`.longrun/TASKS.md` still has unchecked items and names the next one.
-
-It is inert unless that file exists, so an ordinary session never sees it.
-Three things always release it:
-
-- `.longrun/STOP` exists. The human's kill switch.
-- The harness reports a stop hook already ran, so it cannot re-enter.
-- 25 consecutive blocks. The important one: being held on a task that cannot
-  be finished burns tokens producing nothing, which is worse than stopping
-  to ask.
-
-It deliberately does **not** release when something is parked in
-`DECISIONS.md`. Parking a question and carrying on is the intended
-behaviour; parking it and stopping is what the hook exists to prevent.
-
-### What the hook cannot do, and what you must do instead
-
-It can refuse a stop. It cannot make the refusal productive. Three habits
-turn a blocked stop into wasted tokens rather than progress:
-
-- **Do not re-report.** Being held open is not a cue to summarise what you
-  just did. Take the next checklist item and start it.
-- **Do not re-plan.** The plan is settled by Phase 4. A held turn is for
-  executing the next line, not for reconsidering the line after it.
-- **Tick as you go, in the same commit as the work.** The hook reads the
-  file, so a checklist that lags the tree makes it release early. It is also
-  the re-entry point after a compaction, when nothing else survives.
-
-**A blocked stop is not a signal that something is wrong.** It is the normal
-state of a run with work left. The only signals worth acting on are the
-release paths: the checklist emptying, the kill switch, or the block ceiling
-telling you the current item cannot be finished, which belongs in
-`DECISIONS.md` as a parked blocker before you move to the next one.
 
 ## Phase 3: Explore
 
@@ -297,18 +217,15 @@ them.
 
 ## Phase 5: Implement
 
-Expand the Phase 5 line of **`.longrun/TASKS.md`** into an explicit task
-checklist derived from `PLAN.md`, and work through it with small, narrative
-commits. Park questions per the routing in
+Write `.longrun/TASKS.md`, an explicit task checklist derived from
+`PLAN.md` with one `- [ ]` per unit of work, and work through it with
+small, narrative commits. Park questions per the routing in
 `principles.md`, never blocking. Keep `PLAN.md` in sync: a parked decision
 that changes a deliverable updates the plan at park time. If the plan
 proves structurally wrong, follow the replan path in `principles.md`.
 
-The file is `TASKS.md` and the format is a GitHub checklist, one `- [ ]` per
-unit of work, because the Stop hook reads it (see "Staying on the leash").
-Tick each line as you finish it, in the same commit as the work. A checklist
-that lags the tree makes the hook release early and makes a resumed run
-redo finished work.
+Tick each line as soon as its work is committed. A checklist that lags the
+tree makes a resumed run redo finished work.
 
 **Do not write a progress report between tasks.** The human reads
 `REPORT.md` at the end and `DECISIONS.md` when something needs them; a
