@@ -1,4 +1,7 @@
 {
+  "env": {
+    "MCP_TIMEOUT": "300000"
+  },
   "attribution": {
     "sessionUrl": false
   },
@@ -274,7 +277,8 @@
     "datadog@claude-plugins-official": true,
     "pact-tests@gladly-claude-tools": true,
     "product-insight@gladly-claude-tools": true,
-    "sumologic-mcp@synced": false
+    "sumologic-mcp@synced": false,
+    "tincan@tincan": true
   },
   "extraKnownMarketplaces": {
     "gladly-claude-tools": {
@@ -288,7 +292,8 @@
       "source": {
         "source": "github",
         "repo": "sagansystems/tincan"
-      }
+      },
+      "autoUpdate": true
     }
   },
   "modelSettings": {
