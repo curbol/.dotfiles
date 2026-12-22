@@ -148,10 +148,12 @@ not by assuming:
   `caffeinate -ims -w $PPID &` from the Bash tool, where `$PPID` is the
   session's own process. A sleeping host kills every in-flight subagent
   mid-stream; the displays may still sleep and lock.
-- Loop closure: confirm that `hooks.Stop` in `~/.claude/settings.json` (or
-  the work config's, `$CLAUDE_CONFIG_DIR/settings.json`) runs
-  `keep-going.mjs`. Without it nothing holds the run open and the
-  autonomous phases decay into a supervised one, one turn at a time.
+- Loop closure: confirm that a Stop hook runs `keep-going.mjs`: either the
+  longrun plugin is enabled (it registers the hook), or `hooks.Stop` in
+  `~/.claude/settings.json` (or the work config's,
+  `$CLAUDE_CONFIG_DIR/settings.json`) names it. Without it nothing holds
+  the run open and the autonomous phases decay into a supervised one, one
+  turn at a time.
 
   **No Stop hook running `keep-going.mjs` means the run is not leash-ready.
   Say so and stop**, rather than starting and discovering it at Phase 5.
@@ -172,7 +174,7 @@ happen: the turn is already over, and control is back with the human. A run
 told to work for hours will otherwise finish a phase, write a summary, and
 stop, over and over, and no amount of instruction in this file prevents it.
 
-So it is mechanical. This plugin registers a `Stop` hook,
+So it is mechanical. The longrun plugin registers a `Stop` hook,
 `scripts/keep-going.mjs`, which refuses the stop while
 `.longrun/TASKS.md` still has unchecked items and names the next one.
 

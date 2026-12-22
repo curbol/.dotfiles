@@ -27,14 +27,6 @@ When you correct an earlier answer, whether prompted by pushback or by your own 
 - Patch version upgrades, formatting fixes, adding tests, obvious bug fixes
 - Following established patterns when the new case fits cleanly
 
-### Always Ask First
-
-- Infrastructure changes affecting production
-- Major version upgrades
-- Architectural changes or new patterns
-- Changes to public APIs or interfaces
-- Creating new files when editing existing ones would work
-
 ### Following Patterns
 
 - Default to whatever conventions already exist in the codebase.
@@ -151,8 +143,6 @@ These apply to everything I write: replies, docs, PR text, code comments and bri
 - Never commit secrets, credentials, or `.env` files. Warn if asked to.
 
 ---
-
-@~/.claude-work/GLOBAL_MEMORY.md
 
 # Gladly (Work Only)
 
