@@ -27,14 +27,6 @@ When you correct an earlier answer, whether prompted by pushback or by your own 
 - Patch version upgrades, formatting fixes, adding tests, obvious bug fixes
 - Following established patterns when the new case fits cleanly
 
-### Always Ask First
-
-- Infrastructure changes affecting production
-- Major version upgrades
-- Architectural changes or new patterns
-- Changes to public APIs or interfaces
-- Creating new files when editing existing ones would work
-
 ### Following Patterns
 
 - Default to whatever conventions already exist in the codebase.
@@ -134,13 +126,14 @@ These apply to everything I write: replies, docs, PR text, code comments and bri
 ### Branches
 
 - Know the current branch before making file changes; the session's git status reports it.
-- Personal repos (`github.com/curbol/*`): committing and pushing directly to `main` is fine. Only branch to isolate a multi-commit feature for clean history, or to keep a safety point before risky work.
+- Personal repos (`github.com/curbol/*`): commit and push directly to `main`. Only branch to isolate a multi-commit feature for clean history, or to keep a safety point before risky work.
 - Team/work repos (`github.com/sagansystems/*`, `github.com/gladly/*`): if on `master`/`main`, create a feature branch first. If on a branch for unrelated or completed work, ask before creating a new one.
 - Prefix branch names with `curbol/`.
 - Base new branches off `master`/`main` unless specified otherwise, and `git pull` after checking out the base.
 
 ### Commits and Pull Requests
 
+- Commit and push a change without asking once it's made. Hold off only when it isn't clear I wanted the change.
 - Create new commits to fix mistakes. Never amend pushed commits or force push.
 - Lean toward one PR per concept a reviewer can judge on its own. A PR includes the code that uses what it adds, so a reviewer isn't left asking where a new service or helper will be used. Don't split one concept just to make PRs smaller, and don't combine unrelated changes. When pieces have to merge around the same time anyway, a few larger PRs are easier to review than many small ones.
 - PR titles use imperative mood ("Add", "Fix", "Update", not "Added", "Fixes"), a capital first letter, and no period at the end.
@@ -150,8 +143,6 @@ These apply to everything I write: replies, docs, PR text, code comments and bri
 - Never commit secrets, credentials, or `.env` files. Warn if asked to.
 
 ---
-
-@~/.claude-work/GLOBAL_MEMORY.md
 
 # Gladly (Work Only)
 

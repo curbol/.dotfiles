@@ -172,7 +172,7 @@ happen: the turn is already over, and control is back with the human. A run
 told to work for hours will otherwise finish a phase, write a summary, and
 stop, over and over, and no amount of instruction in this file prevents it.
 
-So it is mechanical. This plugin registers a `Stop` hook,
+So it is mechanical. A `Stop` hook in settings.json runs this skill's
 `scripts/keep-going.mjs`, which refuses the stop while
 `.longrun/TASKS.md` still has unchecked items and names the next one.
 
