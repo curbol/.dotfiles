@@ -95,6 +95,7 @@ fi
 # ------------------------------------------------------------------------------
 # Claude Code
 alias claude-w="CLAUDE_CONFIG_DIR=~/.claude-work claude"
+alias claude-update="mise -C ~ upgrade claude --minimum-release-age 0d" # Skip mise's 24h wait for new releases
 # ------------------------------------------------------------------------------
 
 # ------------------------------------------------------------------------------
