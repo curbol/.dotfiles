@@ -38,6 +38,7 @@ if [[ $is_mac_os -eq 1 ]]; then
   log "Installing work tools..."
   brew bundle --file="$DOTFILES_DIR/Brewfile.work"
   install_tsh
+  ln -sfn "$DOTFILES_DIR/.finicky.js" "$HOME/.finicky.js"
 
 elif [[ $is_linux -eq 1 ]]; then
   log "Installing work tools..."

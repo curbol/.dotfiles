@@ -62,6 +62,7 @@ Secrets are deliberately not reproducible from this repo. A reformat still needs
 | Ghostty | `.config/ghostty/config` | Terminal emulator (Omarchy theme integration, Shift+Enter fix) |
 | Tmux | `.config/tmux/tmux.conf` | C-Space prefix, vim keys, minimal top statusline |
 | AeroSpace | `.config/aerospace/aerospace.toml` | Tiling window manager (Mac only) |
+| Finicky | `.finicky.js` | Opens links from other apps in the work Chrome profile (work Macs only, linked by `install-work.sh`) |
 | Hyprland | `.config/hypr/*.lua` | Tiling window manager (Linux only); overrides load after Omarchy's defaults |
 | Starship | `.config/starship.toml` | Prompt (Gruvbox-ish palette) |
 | IdeaVim | `.ideavimrc` | JetBrains vim keybindings |

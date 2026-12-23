@@ -1,5 +1,8 @@
 # Work tools, installed by install-work.sh
 
+# Opens links from other apps in the work Chrome profile
+cask "finicky"
+
 # Infrastructure and access
 brew "awscli"
 brew "kubernetes-cli"
