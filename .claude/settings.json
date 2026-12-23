@@ -1,7 +1,4 @@
 {
-  "env": {
-    "MCP_TIMEOUT": "300000"
-  },
   "attribution": {
     "sessionUrl": false
   },
@@ -254,47 +251,10 @@
     "gopls-lsp@claude-plugins-official": false,
     "superpowers@claude-plugins-official": true,
     "typescript-lsp@claude-plugins-official": false,
-    "slack@claude-plugins-official": true,
-    "coderabbit@claude-plugins-official": true,
-    "work@gladly-claude-tools": true,
-    "local-dev@gladly-claude-tools": true,
-    "analyze-tests@gladly-claude-tools": false,
-    "address-pr-comments@gladly-claude-tools": true,
-    "test-deployed@gladly-claude-tools": true,
     "playwright@claude-plugins-official": true,
-    "longrun@gladly-claude-tools": false,
-    "pr-screenshots@gladly-claude-tools": true,
     "skill-creator@claude-plugins-official": true,
     "frontend-design@claude-plugins-official": true,
-    "context7@claude-plugins-official": true,
-    "glados-mcp@gladly-claude-tools": true,
-    "tech-specs@gladly-claude-tools": true,
-    "ai-arr-model@gladly-claude-tools": true,
-    "flag-harness@gladly-claude-tools": true,
-    "gladly@gladly-claude-tools": true,
-    "incident-response@gladly-claude-tools": true,
-    "shortcut@gladly-claude-tools": true,
-    "datadog@claude-plugins-official": true,
-    "pact-tests@gladly-claude-tools": true,
-    "product-insight@gladly-claude-tools": true,
-    "sumologic-mcp@synced": false,
-    "tincan@tincan": true
-  },
-  "extraKnownMarketplaces": {
-    "gladly-claude-tools": {
-      "source": {
-        "source": "github",
-        "repo": "sagansystems/gladly-claude-tools"
-      },
-      "autoUpdate": true
-    },
-    "tincan": {
-      "source": {
-        "source": "github",
-        "repo": "sagansystems/tincan"
-      },
-      "autoUpdate": true
-    }
+    "context7@claude-plugins-official": true
   },
   "modelSettings": {
     "claude-opus-5-5": {

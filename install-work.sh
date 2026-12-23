@@ -44,4 +44,9 @@ elif [[ $is_linux -eq 1 ]]; then
   sudo pacman -S --noconfirm --needed terraform kubectl aws-cli
 fi
 
+log "Enabling work Claude Code settings..."
+mkdir -p "$HOME/.claude"
+ln -sfn "$DOTFILES_DIR/.claude/settings.work.json" "$HOME/.claude/settings.work.json"
+bash "$DOTFILES_DIR/setup.sh"
+
 echo -e "${COLOR_BLUE}Work install complete!${COLOR_RESET}"

@@ -10,6 +10,7 @@ A dotfiles repository for macOS (Apple Silicon and Intel) and Linux (Omarchy/Arc
 
 ```sh
 sh ~/code/.dotfiles/install.sh         # full machine setup: packages, system settings, then setup.sh
+bash ~/code/.dotfiles/install-work.sh  # work machines only: work tools and work Claude Code settings
 sh ~/code/.dotfiles/setup.sh           # symlink and copy dotfiles
 sh ~/code/.dotfiles/setup.sh --force   # overwrite copied files too
 ```
@@ -32,6 +33,7 @@ Secrets are deliberately not reproducible from this repo. A reformat still needs
 
 - **Symlinked files** (`linkfiles` array in `setup.sh`): Shared configs tracked in git. Changes here propagate immediately.
 - **Copied files** (`copyfiles` array in `setup.sh`): Templates for machine-specific or secret-containing files. Won't overwrite existing copies without `--force`.
+- **Claude Code settings**: `~/.claude/settings.json` is a symlink, except on machines where `install-work.sh` has run. There `setup.sh` generates it from `settings.json` and `settings.work.json`, so make lasting changes in this repo and rerun `setup.sh`. Changes made through Claude Code's own menus stay local, and the next `setup.sh` run replaces them after saving a `.bak`.
 - **`.config/zsh/scripts/`**: Shared shell utilities sourced by other configs
   - `ostype.sh` — OS detection flags (`is_mac_os`, `is_mac_arm`, `is_mac_intel`, `is_linux`)
   - `jump.sh` — Directory bookmarking system (`jump`, `mark`, `unmark`, `marks`)
@@ -64,6 +66,8 @@ Secrets are deliberately not reproducible from this repo. A reformat still needs
 | Starship | `.config/starship.toml` | Prompt (Gruvbox-ish palette) |
 | IdeaVim | `.ideavimrc` | JetBrains vim keybindings |
 | Claude Code | `.claude/CLAUDE.md` | Global Claude Code instructions (symlinked to ~/.claude/) |
+| Claude Code settings | `.claude/settings.json` | Settings for every machine |
+| Claude Code work settings | `.claude/settings.work.json` | Work plugins and marketplaces, merged in on work machines |
 | npm | `.npmrc` | GitHub Package Registry for @sagansystems/@gladly |
 
 ### Theming

@@ -148,8 +148,7 @@ not by assuming:
   `caffeinate -ims -w $PPID &` from the Bash tool, where `$PPID` is the
   session's own process. A sleeping host kills every in-flight subagent
   mid-stream; the displays may still sleep and lock.
-- Loop closure: confirm that `hooks.Stop` in `~/.claude/settings.json` (or
-  the work config's, `$CLAUDE_CONFIG_DIR/settings.json`) runs
+- Loop closure: confirm that `hooks.Stop` in `~/.claude/settings.json` runs
   `keep-going.mjs`. Without it nothing holds the run open and the
   autonomous phases decay into a supervised one, one turn at a time.
 

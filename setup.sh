@@ -35,7 +35,6 @@ linkfiles=(
   ".claude/CLAUDE.md"
   ".claude/RTK.md"
   ".claude/keybindings.json"
-  ".claude/settings.json"
   ".claude/statusline-command.sh"
   ".claude/skills/audit-command"
   ".claude/skills/coordinating-sessions"
@@ -161,27 +160,23 @@ for file in "${linkfiles[@]}"; do
   create_symlink "$src" "$dest"
 done
 
-# Mirror .claude/* symlinks to .claude-work/ (work account shares config, separate auth)
-for file in "${linkfiles[@]}"; do
-  if [[ "$file" == .claude/* ]]; then
-    src="$dotfiles_dir/$file"
-    dest="$HOME/.claude-work/${file#.claude/}"
-    create_symlink "$src" "$dest"
+# Claude Code reads a single user settings file. On work machines, which
+# install-work.sh marks by linking settings.work.json, that file is the shared
+# settings merged with the work settings. Elsewhere it links to the shared ones.
+claude_settings="$HOME/.claude/settings.json"
+if [[ -e "$HOME/.claude/settings.work.json" ]]; then
+  merged=$(jq -s '.[0] * .[1]' "$dotfiles_dir/.claude/settings.json" "$dotfiles_dir/.claude/settings.work.json") || exit 1
+  if [[ -f "$claude_settings" && ! -L "$claude_settings" ]] &&
+    ! diff <(jq -S . "$claude_settings") <(jq -S . <<<"$merged"); then
+    echo -e "${COLOR_YELLOW}Replacing local changes shown above, saved in:${COLOR_RESET} $claude_settings.bak"
+    cp "$claude_settings" "$claude_settings.bak"
   fi
-done
-
-# Work account inherits skills installed directly into the personal account
-# (e.g. by `orca skills install`). Existing work skills are left alone, and
-# synced/ is per-account.
-for skill in "$HOME"/.claude/skills/*; do
-  name="$(basename "$skill")"
-  [[ "$name" == synced ]] && continue
-  dest="$HOME/.claude-work/skills/$name"
-  if [[ ! -e "$dest" && ! -L "$dest" ]]; then
-    echo -e "${COLOR_GREEN}Creating symlink:${COLOR_RESET} $dest ${COLOR_CYAN}->${COLOR_RESET} $skill"
-    ln -s "$skill" "$dest"
-  fi
-done
+  echo -e "${COLOR_GREEN}Writing merged work settings:${COLOR_RESET} $claude_settings"
+  rm -f "$claude_settings"
+  printf '%s\n' "$merged" >"$claude_settings"
+else
+  create_symlink "$dotfiles_dir/.claude/settings.json" "$claude_settings"
+fi
 
 # Iterate over the copyfiles array and copy files
 for file in "${copyfiles[@]}"; do
