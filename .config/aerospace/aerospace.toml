@@ -89,6 +89,9 @@ cmd-shift-n = 'exec-and-forget open -a /Applications/Notion.app'
 cmd-shift-t = 'exec-and-forget open -a /Applications/Ghostty.app'
 cmd-shift-m = 'exec-and-forget open -a /Applications/Messages.app'
 
+# Swap the focused Chrome window with the other profile's window
+cmd-shift-p = 'exec-and-forget $HOME/.local/bin/chrome-profile-swap'
+
 # Workspace 1: Chrome, Notion, Slack
 [[on-window-detected]]
 if.app-id = 'com.google.Chrome'

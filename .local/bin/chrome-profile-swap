@@ -1,0 +1,35 @@
+#!/bin/bash
+# Swaps the focused Chrome window with a window of another Chrome profile: each
+# moves to the other's workspace, and the other profile's window gets focus.
+# When both are in the same workspace, only the focus changes.
+#
+# Chrome ends its window titles with the profile name when there is more than
+# one profile ("Page - Google Chrome - Name").
+
+set -euo pipefail
+
+chrome="com.google.Chrome"
+separator=" - Google Chrome - "
+
+IFS='|' read -r focused_id focused_workspace focused_app focused_title < <(
+  aerospace list-windows --focused --format '%{window-id}|%{workspace}|%{app-bundle-id}|%{window-title}'
+) || exit 0
+[[ "$focused_app" == "$chrome" && "$focused_title" == *"$separator"* ]] || exit 0
+focused_profile="${focused_title##*"$separator"}"
+
+other_id=""
+while IFS='|' read -r id workspace title; do
+  [[ "$title" == *"$separator"* ]] || continue
+  [[ "${title##*"$separator"}" == "$focused_profile" ]] && continue
+  if [[ -z "$other_id" || "$workspace" == "$focused_workspace" ]]; then
+    other_id=$id
+    other_workspace=$workspace
+  fi
+done < <(aerospace list-windows --monitor all --app-bundle-id "$chrome" --format '%{window-id}|%{workspace}|%{window-title}')
+[[ -n "$other_id" ]] || exit 0
+
+if [[ "$other_workspace" != "$focused_workspace" ]]; then
+  aerospace move-node-to-workspace --window-id "$other_id" "$focused_workspace"
+  aerospace move-node-to-workspace --window-id "$focused_id" "$other_workspace"
+fi
+aerospace focus --window-id "$other_id"

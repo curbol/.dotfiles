@@ -24,6 +24,7 @@
 | `cmd+shift+n` | Open Notion |
 | `cmd+shift+t` | Open Ghostty |
 | `cmd+shift+m` | Open Messages |
+| `cmd+shift+p` | Swap the focused Chrome window with the other profile's window |
 
 ---
 
