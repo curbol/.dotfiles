@@ -112,6 +112,21 @@ setup_ssh_agent() {
 }
 
 # ------------------------------------------------------------------------------
+# Sunshine (Linux only)
+# ------------------------------------------------------------------------------
+setup_sunshine() {
+  if [[ $is_linux -eq 1 ]]; then
+    local service="app-dev.lizardbyte.app.Sunshine.service"
+    if systemctl --user is-enabled "$service" &>/dev/null; then
+      skip "Sunshine already starts at login"
+    else
+      log "Enabling Sunshine to start at login..."
+      systemctl --user enable "$service"
+    fi
+  fi
+}
+
+# ------------------------------------------------------------------------------
 # Bluetooth
 # ------------------------------------------------------------------------------
 setup_bluetooth() {
@@ -220,6 +235,7 @@ set_default_shell
 set_font
 setup_timezone
 setup_ssh_agent
+setup_sunshine
 setup_bluetooth
 setup_nvidia
 setup_mac_settings

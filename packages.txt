@@ -29,6 +29,7 @@ limo
 limo-docs
 protonup-qt-bin
 steam
+sunshine
 
 # Desktop apps
 ghostty
